@@ -27,10 +27,10 @@ export const Navbar: React.FC<NavbarProps> = ({
       transition={{ duration: 0.45, ease: EASE_POD }}
       className="sticky top-0 z-40 h-[72px] bg-white/85 dark:bg-[#0e1424]/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 h-full flex items-center justify-between">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8 h-full flex items-center justify-between">
         {/* POD Text Suite Brand Lockup */}
-        <a href="#top" className="flex items-center space-x-3">
-          <PodBrandMark className="h-13 w-13 sm:h-14 sm:w-14 shrink-0" />
+        <a href="#top" className="flex items-center space-x-2.5 sm:space-x-3">
+          <PodBrandMark className="h-12 w-12 sm:h-14 sm:w-14 shrink-0" />
           <div>
             <span className="block text-sm sm:text-base font-bold text-slate-900 dark:text-white tracking-wide uppercase">
               POD TEXT SUITE

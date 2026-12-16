@@ -28,10 +28,10 @@ export const ToolsDashboardSection: React.FC<ToolsDashboardSectionProps> = ({
   onSelectTool,
 }) => {
   return (
-    <section id="tools" className="py-24 sm:py-28 bg-slate-50 dark:bg-[#080c16]">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-12">
+    <section id="tools" className="py-14 sm:py-24 lg:py-28 bg-slate-50 dark:bg-[#080c16]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8 space-y-8 sm:space-y-12">
         {/* POD PDF Editor Suite Hero Ribbon */}
-        <Reveal className="relative overflow-hidden rounded-2xl bg-[#473dd3] text-white p-7 sm:p-9 shadow-lg shadow-indigo-600/20 flex items-center justify-between">
+        <Reveal className="relative overflow-hidden rounded-2xl bg-[#473dd3] text-white p-6 sm:p-9 shadow-lg shadow-indigo-600/20 flex items-center justify-between">
           <div className="relative z-10 max-w-2xl space-y-2">
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               Welcome to POD PDF Editor Suite
@@ -70,7 +70,7 @@ export const ToolsDashboardSection: React.FC<ToolsDashboardSectionProps> = ({
             <Reveal key={tool.id} delay={idx * 0.05}>
               <SpotlightCard className="h-full bg-white dark:bg-[#0e1424] rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 shadow-sm hover:shadow-lg transition-colors">
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <motion.div
                       whileHover={{ scale: 1.08, rotate: -4 }}
                       transition={SPRING_TACTILE}
@@ -108,7 +108,7 @@ export const ToolsDashboardSection: React.FC<ToolsDashboardSectionProps> = ({
           <Reveal delay={0.25}>
             <SpotlightCard className="h-full bg-white dark:bg-[#0e1424] rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 shadow-sm hover:shadow-lg transition-colors">
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <motion.div
                     whileHover={{ scale: 1.08, rotate: -4 }}
                     transition={SPRING_TACTILE}

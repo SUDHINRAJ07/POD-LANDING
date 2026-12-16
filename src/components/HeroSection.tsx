@@ -67,7 +67,7 @@ const BeforeAfterSheet: React.FC<{
       initial={{ opacity: 0.65, scale: 0.985 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.3, ease: EASE_POD }}
-      className="relative h-[336px] w-[244px] sm:h-[378px] sm:w-[274px] rounded-2xl bg-white shadow-[0_28px_70px_-15px_rgba(0,0,0,0.65)] overflow-hidden select-none"
+      className="relative h-[304px] w-[220px] sm:h-[378px] sm:w-[274px] rounded-2xl bg-white shadow-[0_28px_70px_-15px_rgba(0,0,0,0.65)] overflow-hidden select-none"
     >
       {/* Folded top-right page corner */}
       <div className="absolute top-0 right-0 w-7 h-7 bg-slate-100 border-b border-l border-slate-200 rounded-bl-lg z-30" />
@@ -101,7 +101,7 @@ const BeforeAfterSheet: React.FC<{
         {toolId === 'border' && (
           <div className="relative h-full pt-12">
             {/* Red/amber thin tight trim warning border without clipping prose */}
-            <div className="h-[248px] border border-dashed border-amber-700/45 rounded px-2.5 py-2.5 space-y-2.5 font-serif text-[9.5px] leading-[1.42] text-stone-700/90">
+            <div className="h-[222px] sm:h-[248px] border border-dashed border-amber-700/45 rounded px-2.5 py-2.5 space-y-2 font-serif text-[9px] sm:text-[9.5px] leading-[1.38] sm:leading-[1.42] text-stone-700/90">
               <div className="text-center font-bold text-[10.5px] tracking-wider uppercase text-stone-800">
                 Chapter II
               </div>
@@ -213,8 +213,8 @@ const BeforeAfterSheet: React.FC<{
         )}
 
         {toolId === 'border' && (
-          <div className="h-full pt-12 pb-2 px-2 flex flex-col justify-between">
-            <div className="h-[248px] border border-dashed border-indigo-400 rounded-lg p-4 bg-indigo-50/25 flex flex-col justify-between font-serif text-[9.5px] leading-[1.42] text-slate-800">
+          <div className="h-full pt-12 pb-2 px-1 sm:px-2 flex flex-col justify-between">
+            <div className="h-[222px] sm:h-[248px] border border-dashed border-indigo-400 rounded-lg p-3 sm:p-4 bg-indigo-50/25 flex flex-col justify-between font-serif text-[9px] sm:text-[9.5px] leading-[1.38] sm:leading-[1.42] text-slate-800">
               <div className="space-y-2.5">
                 <div className="text-center font-bold text-[10.5px] tracking-wider uppercase text-indigo-950">
                   Chapter II
@@ -251,7 +251,7 @@ const BeforeAfterSheet: React.FC<{
 
         {toolId === 'crop' && (
           <div className="h-full pt-12 pb-2 px-1">
-            <div className="relative h-[248px] border border-emerald-400/75 rounded-md p-4 flex flex-col justify-between font-serif text-[9.5px] leading-[1.42] text-slate-800">
+            <div className="relative h-[222px] sm:h-[248px] border border-emerald-400/75 rounded-md p-3 sm:p-4 flex flex-col justify-between font-serif text-[9px] sm:text-[9.5px] leading-[1.38] sm:leading-[1.42] text-slate-800">
               <span className="absolute -top-0.5 -left-0.5 w-2.5 h-2.5 border-t-2 border-l-2 border-emerald-500" />
               <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 border-t-2 border-r-2 border-emerald-500" />
               <span className="absolute -bottom-0.5 -left-0.5 w-2.5 h-2.5 border-b-2 border-l-2 border-emerald-500" />
@@ -273,7 +273,7 @@ const BeforeAfterSheet: React.FC<{
 
         {toolId === 'resize' && (
           <div className="h-full pt-12 pb-2 flex items-start justify-center">
-            <div className="w-[186px] h-[248px] border-2 border-indigo-500/80 rounded-lg bg-slate-50/80 p-3.5 flex flex-col justify-between">
+            <div className="w-[164px] h-[222px] sm:w-[186px] sm:h-[248px] border-2 border-indigo-500/80 rounded-lg bg-slate-50/80 p-3 sm:p-3.5 flex flex-col justify-between">
               <div className="space-y-2.5 font-serif text-[9.5px] leading-[1.4] text-slate-800">
                 <div className="text-center font-bold text-[10.5px] tracking-wider uppercase text-indigo-950">
                   Chapter V
@@ -427,26 +427,26 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="top"
-      className="relative pod-hero-gradient text-white py-20 sm:py-28 overflow-hidden"
+      className="relative pod-hero-gradient text-white pt-10 pb-14 sm:py-24 lg:py-28 overflow-hidden"
     >
       <div className="pointer-events-none absolute inset-0 pod-studio-dots" aria-hidden="true" />
       <PrepressWaveCanvas />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
           {/* LEFT: Clean Open Editorial Hero Typography Synced to Before -> After Phase */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 space-y-4 sm:space-y-6">
             <motion.p
               key={`eyebrow-${activeTool.id}`}
               initial={{ opacity: 0.45, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, ease: EASE_POD }}
-              className="text-xs sm:text-sm font-semibold italic tracking-[0.14em] uppercase text-indigo-200/95"
+              className="text-[11px] sm:text-sm font-semibold italic tracking-[0.12em] sm:tracking-[0.14em] uppercase text-indigo-200/95"
             >
               0{activeIndex + 1} / 05 &bull; {compMeta.eyebrow} &bull; {activeTool.outputFile}
             </motion.p>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-white">
+            <h1 className="text-[32px] sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-white">
               <span className="block">Optimize. Print.</span>
               <motion.span
                 key={`headline-${activeTool.id}`}
@@ -488,14 +488,14 @@ export const HeroSection: React.FC = () => {
               </p>
             </motion.div>
 
-            {/* Two Clean Reference Buttons (Solid + Outline) */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            {/* Two Clean Reference Buttons (Solid + Outline, Touch-Friendly on Mobile) */}
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
               <motion.a
                 href="#studio"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 transition={SPRING_TACTILE}
-                className="btn-shimmer group inline-flex items-center space-x-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/30"
+                className="btn-shimmer group inline-flex items-center justify-center space-x-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/30 w-full sm:w-auto"
               >
                 <span>Test 5-Tool Studio</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -506,15 +506,15 @@ export const HeroSection: React.FC = () => {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 transition={SPRING_TACTILE}
-                className="inline-flex items-center rounded-lg border border-white/40 hover:border-white/75 hover:bg-white/10 px-6 py-3.5 text-sm font-semibold text-white transition-colors"
+                className="inline-flex items-center justify-center rounded-lg border border-white/40 hover:border-white/75 hover:bg-white/10 px-6 py-3.5 text-sm font-semibold text-white transition-colors w-full sm:w-auto"
               >
                 <span>See 398-Page Run</span>
               </motion.a>
             </div>
 
             {/* Minimal Hairline Progress Stepper Synced to Sweep Completion */}
-            <div className="flex items-center gap-4 pt-3 max-w-md">
-              <div className="grid grid-cols-5 gap-2.5 flex-1">
+            <div className="flex items-center gap-3 sm:gap-4 pt-2 sm:pt-3 max-w-md">
+              <div className="grid grid-cols-5 gap-1.5 sm:gap-2.5 flex-1">
                 {SUITE_TOOLS.map((tool, idx) => {
                   const active = idx === activeIndex;
                   return (
@@ -523,10 +523,10 @@ export const HeroSection: React.FC = () => {
                       type="button"
                       onClick={() => handleSelectTool(idx)}
                       aria-label={`Preview ${tool.title}`}
-                      className="group text-left cursor-pointer py-1"
+                      className="group text-left cursor-pointer py-1.5"
                     >
                       <span
-                        className={`block text-[10px] font-mono-code font-semibold mb-1.5 transition-colors ${
+                        className={`block text-[9.5px] sm:text-[10px] font-mono-code font-semibold mb-1.5 transition-colors ${
                           active ? 'text-white' : 'text-indigo-200/50 group-hover:text-indigo-200'
                         }`}
                       >

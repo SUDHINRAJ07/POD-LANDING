@@ -53,13 +53,13 @@ export const ProcessingAndTrimsSection: React.FC = () => {
   return (
     <>
       {/* 1. POD Text Suite Donut Processing Monitor (#processing) */}
-      <section id="processing" className="py-24 sm:py-28 bg-slate-50 dark:bg-[#080c16]">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-10">
-          <Reveal className="max-w-2xl mx-auto text-center space-y-3">
+      <section id="processing" className="py-14 sm:py-24 lg:py-28 bg-slate-50 dark:bg-[#080c16]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8 space-y-8 sm:space-y-10">
+          <Reveal className="max-w-2xl mx-auto text-center space-y-2.5 sm:space-y-3">
             <span className="inline-block rounded-full bg-indigo-50 dark:bg-indigo-950/70 px-3.5 py-1 text-xs font-bold text-indigo-600 dark:text-indigo-300 uppercase tracking-wider">
               Live Progress Telemetry
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               <CountUpNumber value={398} /> Pages Ready in <CountUpNumber value={2.25} decimals={2} suffix=" Mins" />
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
@@ -68,7 +68,7 @@ export const ProcessingAndTrimsSection: React.FC = () => {
           </Reveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <Reveal className="lg:col-span-8 bg-white dark:bg-[#0e1424] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-8">
+            <Reveal className="lg:col-span-8 bg-white dark:bg-[#0e1424] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm p-5 sm:p-8 space-y-6 sm:space-y-8">
               <div className="flex flex-col sm:flex-row sm:items-center gap-6">
                 <div className="relative w-24 h-24 flex items-center justify-center shrink-0 mx-auto sm:mx-0">
                   <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
@@ -144,11 +144,11 @@ export const ProcessingAndTrimsSection: React.FC = () => {
                           >
                             {done ? <Check className="h-3.5 w-3.5" /> : idx + 1}
                           </motion.span>
-                          <span className="text-[11px]">{label}</span>
+                          <span className="text-[10px] sm:text-[11px]">{label}</span>
                         </div>
                         {idx < STEPPER_STEPS.length - 1 && (
                           <div
-                            className={`flex-1 h-0.5 mx-2 transition-colors duration-300 ${
+                            className={`flex-1 h-0.5 mx-1 sm:mx-2 transition-colors duration-300 ${
                               done ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-slate-800'
                             }`}
                           />
@@ -173,7 +173,7 @@ export const ProcessingAndTrimsSection: React.FC = () => {
                       key={line}
                       initial={{ opacity: 0, x: -6 }}
                       animate={{ opacity: 1, x: 0 }}
-                      className="truncate"
+                      className="break-words sm:truncate leading-relaxed"
                     >
                       &gt; {line}
                     </motion.div>
@@ -269,9 +269,9 @@ export const ProcessingAndTrimsSection: React.FC = () => {
       </section>
 
       {/* 2. Interactive Book Trim Cards + Time Estimator (#trims) */}
-      <section id="trims" className="py-24 sm:py-28 bg-white dark:bg-[#0e1424]/55 border-t border-slate-200 dark:border-slate-800">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section id="trims" className="py-14 sm:py-24 lg:py-28 bg-white dark:bg-[#0e1424]/55 border-t border-slate-200 dark:border-slate-800">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
             <Reveal className="lg:col-span-7 space-y-6">
               <div className="space-y-2">
                 <span className="inline-block rounded-full bg-indigo-50 dark:bg-indigo-950/70 px-3.5 py-1 text-xs font-bold text-indigo-600 dark:text-indigo-300 uppercase tracking-wider">
@@ -285,7 +285,7 @@ export const ProcessingAndTrimsSection: React.FC = () => {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
                 {BOOK_TEMPLATES.map((tpl) => {
                   const active = tpl.id === selectedTrimId;
                   return (
@@ -317,8 +317,8 @@ export const ProcessingAndTrimsSection: React.FC = () => {
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-5">
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0e1424] p-7 space-y-6 shadow-sm">
-                <div className="flex items-center justify-between">
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0e1424] p-5 sm:p-7 space-y-5 sm:space-y-6 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center space-x-3">
                     <PodBrandMark className="h-12 w-12 shrink-0" />
                     <div>
@@ -359,7 +359,7 @@ export const ProcessingAndTrimsSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-white dark:bg-[#131b2e] border border-slate-200 dark:border-slate-700 p-4 flex items-center justify-between">
+                <div className="rounded-xl bg-white dark:bg-[#131b2e] border border-slate-200 dark:border-slate-700 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-300">
                     <Clock className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                     <span>Estimated Processing:</span>

@@ -28,8 +28,8 @@ export const FooterAndModalSection: React.FC<FooterAndModalSectionProps> = ({
   return (
     <>
       {/* Dark Obsidian Footer echoing POD Text Suite's Inverted Dark Sidebar */}
-      <footer className="bg-[#080c16] text-slate-300 border-t border-slate-800 pt-16 pb-24 sm:pb-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <footer className="bg-[#080c16] text-slate-300 border-t border-slate-800 pt-14 sm:pt-16 pb-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12">
             <div className="lg:col-span-5 space-y-4">
               <div className="flex items-center space-x-3">
@@ -116,7 +116,7 @@ export const FooterAndModalSection: React.FC<FooterAndModalSectionProps> = ({
               role="dialog"
               aria-modal="true"
               aria-labelledby="pod-modal-title"
-              className="w-full max-w-lg rounded-2xl bg-white dark:bg-[#0e1424] border border-slate-200 dark:border-slate-700 p-6 sm:p-7 shadow-2xl space-y-5"
+              className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#0e1424] border border-slate-200 dark:border-slate-700 p-5 sm:p-7 shadow-2xl space-y-5"
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-center space-x-3">
@@ -144,7 +144,7 @@ export const FooterAndModalSection: React.FC<FooterAndModalSectionProps> = ({
                 {SUITE_TOOLS.map((t) => (
                   <div
                     key={t.id}
-                    className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-700 px-4 py-3 text-xs"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-700 px-3.5 sm:px-4 py-3 text-xs"
                   >
                     <div className="flex items-center space-x-2 font-semibold text-slate-800 dark:text-white">
                       <CheckCircle2 className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
