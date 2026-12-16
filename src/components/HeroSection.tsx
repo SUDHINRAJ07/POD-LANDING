@@ -457,15 +457,15 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="top"
-      className="relative pod-hero-gradient text-[#141416] pt-10 pb-14 sm:py-24 lg:py-28 border-b border-neutral-200/90/80 overflow-hidden"
+      className="relative pod-hero-gradient text-[#141416] pt-8 pb-12 sm:py-24 lg:py-28 border-b border-neutral-200/80 overflow-hidden"
     >
       <div className="pointer-events-none absolute inset-0 pod-studio-dots" aria-hidden="true" />
       <PrepressWaveCanvas />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
-          {/* LEFT: Warm Editorial Typography on Parchment Cream Glass */}
-          <div className="lg:col-span-6 space-y-4 sm:space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* LEFT COPY COLUMN (Desktop Left, Mobile Second below Proof Image) */}
+          <div className="order-2 lg:order-1 lg:col-span-6 space-y-4 sm:space-y-6">
             <motion.p
               key={`eyebrow-${activeTool.id}`}
               initial={{ opacity: 0.45, y: 4 }}
@@ -494,18 +494,21 @@ export const HeroSection: React.FC = () => {
               initial={{ opacity: 0.45, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.32, ease: EASE_POD }}
-              className="space-y-2 max-w-xl"
+              className="space-y-1.5 max-w-xl"
             >
               <p className="text-base sm:text-lg font-semibold text-[#1c1c20]">
-                {activeTool.title} &mdash; <span className="font-normal text-neutral-600">{activeTool.description}</span>
+                {activeTool.title}
               </p>
-              <p className="text-sm leading-relaxed">
+              <p className="text-sm text-neutral-600 leading-relaxed">
+                {activeTool.description}
+              </p>
+              <p className="text-xs sm:text-sm font-mono-code pt-0.5">
                 <span
                   className={`transition-colors duration-300 ${
                     !isAfterStage ? 'text-amber-700 font-semibold' : 'text-neutral-400'
                   }`}
                 >
-                  Before: {activeTool.inputSummary}
+                  {activeTool.inputSummary}
                 </span>{' '}
                 <span className="text-neutral-400">&rarr;</span>{' '}
                 <span
@@ -513,7 +516,7 @@ export const HeroSection: React.FC = () => {
                     isAfterStage ? 'text-[#6b5ce7] font-semibold' : 'text-neutral-500'
                   }`}
                 >
-                  After: {activeTool.outputSummary}
+                  {activeTool.outputSummary}
                 </span>
               </p>
             </motion.div>
@@ -591,16 +594,16 @@ export const HeroSection: React.FC = () => {
             </div>
           </div>
 
-          {/* RIGHT: Fanned Parallax Frosted Parchment Deck + Orbiting Telemetry Chips */}
+          {/* RIGHT VISUAL PROOF (Desktop Right, Mobile Top) */}
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.65, delay: 0.18, ease: EASE_POD }}
-            className="lg:col-span-6 flex flex-col items-center justify-center relative"
+            className="order-1 lg:order-2 lg:col-span-6 flex flex-col items-center justify-center relative"
           >
-            {/* Soft Dual Warm Sand & Amber Glow */}
+            {/* Soft Dual Periwinkle-Violet Glow */}
             <div
-              className="pointer-events-none absolute -top-6 right-8 w-64 h-64 rounded-full bg-[#e2d3c2]/70 blur-3xl"
+              className="pointer-events-none absolute -top-6 right-8 w-64 h-64 rounded-full bg-[#c7d2fe]/45 blur-3xl"
               aria-hidden="true"
             />
             <div

@@ -42,7 +42,7 @@ export const FooterAndModalSection: React.FC<FooterAndModalSectionProps> = ({
                 </div>
               </div>
               <p className="text-sm text-neutral-600 leading-relaxed max-w-sm">
-                100% offline Windows studio for aligning page numbers, cropping scanner edges, adding millimeter borders, converting to 600 DPI, and resizing book templates.
+                100% offline Windows studio for print-ready PDF books.
               </p>
               <button
                 type="button"

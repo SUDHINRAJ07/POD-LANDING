@@ -63,12 +63,12 @@ export const ProcessingAndTrimsSection: React.FC = () => {
               <CountUpNumber value={398} /> Pages Ready in <CountUpNumber value={2.25} decimals={2} suffix=" Mins" />
             </h2>
             <p className="text-sm sm:text-base text-neutral-600 dark:text-slate-400">
-              Monitor every page with real-time Processing Status, Pause/Stop controls, and Donut progress feedback.
+              Live page status with Pause, Reset, and Donut progress.
             </p>
           </Reveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <Reveal className="lg:col-span-8 bg-white/85 backdrop-blur-md border border-neutral-200/90/90 rounded-2xl shadow-sm p-5 sm:p-8 space-y-6 sm:space-y-8">
+            <Reveal className="lg:col-span-8 bg-white/85 backdrop-blur-md border border-neutral-200/90 rounded-2xl shadow-sm p-5 sm:p-8 space-y-6 sm:space-y-8">
               <div className="flex flex-col sm:flex-row sm:items-center gap-6">
                 <div className="relative w-24 h-24 flex items-center justify-center shrink-0 mx-auto sm:mx-0">
                   <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
@@ -272,7 +272,7 @@ export const ProcessingAndTrimsSection: React.FC = () => {
       <section id="trims" className="py-14 sm:py-24 lg:py-28 bg-white dark:bg-[#0e1424]/55 border-t border-neutral-200/90 dark:border-slate-800">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
-            <Reveal className="lg:col-span-7 space-y-6">
+            <Reveal className="order-2 lg:order-1 lg:col-span-7 space-y-6">
               <div className="space-y-2">
                 <span className="inline-block rounded-full bg-[#f4f3ff] dark:bg-emerald-950/70 px-3.5 py-1 text-xs font-bold text-[#7565f5] dark:text-[#7565f5] uppercase tracking-wider">
                   Publishing Standards
@@ -281,7 +281,7 @@ export const ProcessingAndTrimsSection: React.FC = () => {
                   6 Ready-to-Print Book Trim Templates
                 </h2>
                 <p className="text-sm text-neutral-600 dark:text-slate-400">
-                  Click any format below to preview its output size alongside the book time estimator.
+                  Pick any format to estimate processing time.
                 </p>
               </div>
 
@@ -316,8 +316,8 @@ export const ProcessingAndTrimsSection: React.FC = () => {
               </div>
             </Reveal>
 
-            <Reveal delay={0.1} className="lg:col-span-5">
-              <div className="rounded-2xl border border-neutral-200/90/90 bg-white/80 backdrop-blur-md p-5 sm:p-7 space-y-5 sm:space-y-6 shadow-sm">
+            <Reveal delay={0.1} className="order-1 lg:order-2 lg:col-span-5">
+              <div className="rounded-2xl border border-neutral-200/90 bg-white/80 backdrop-blur-md p-5 sm:p-7 space-y-5 sm:space-y-6 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center space-x-3">
                     <PodBrandMark className="h-12 w-12 shrink-0" />

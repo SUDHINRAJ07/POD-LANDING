@@ -277,10 +277,10 @@ const ConvertDemo: React.FC = () => {
   const [dpi, setDpi] = useState<300 | 600 | 1200>(600);
 
   const modeDesc = {
-    BITMAP: '1-Bit Bitmap (Pure Black & White Book Ink)',
-    GRAY: 'Grayscale (Clean Halftones & Illustrations)',
-    RGB: 'RGB Color (Digital Books & Screen Proofs)',
-    CMYK: 'CMYK Color (Offset Print Presses)',
+    BITMAP: '1-Bit B&W Book Ink',
+    GRAY: 'Grayscale Halftones',
+    RGB: 'RGB Digital Proofs',
+    CMYK: 'CMYK Print Presses',
   }[mode];
 
   const sharpnessPct = dpi === 300 ? 68 : dpi === 600 ? 92 : 100;
@@ -488,7 +488,7 @@ const ResizeDemo: React.FC = () => {
       </div>
 
       <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center rounded-2xl border border-neutral-200/90 bg-[#f4f4f7]/80 p-4 sm:p-5">
-        <div className="sm:col-span-6 grid grid-cols-2 gap-2.5">
+        <div className="order-2 sm:order-1 sm:col-span-6 grid grid-cols-2 gap-2.5">
           {BOOK_TEMPLATES.map((tpl) => {
             const active = tpl.id === selectedId;
             return (
@@ -524,7 +524,7 @@ const ResizeDemo: React.FC = () => {
           })}
         </div>
 
-        <div className="sm:col-span-6 flex flex-col items-center justify-center py-2">
+        <div className="order-1 sm:order-2 sm:col-span-6 flex flex-col items-center justify-center py-2">
           <motion.div
             layout
             initial={{ width: 107, height: 151 }}
@@ -589,12 +589,16 @@ export const InteractiveStudioSection: React.FC<InteractiveStudioSectionProps> =
             Test Every Tool &amp; Output Live
           </h2>
           <p className="text-sm sm:text-base text-neutral-600">
-            Select any tool tab below or run Auto-Tour to preview every output live.
+            Select any tool tab below to preview live output.
           </p>
         </Reveal>
 
-        {/* Pill Tabs + Auto-Tour Trigger */}
-        <div className="flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="POD Text Suite Tools">
+        {/* Pill Tabs + Auto-Tour Trigger (Tidy 2x3 Mobile Grid, Centered Row Desktop) */}
+        <div
+          className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-2 max-w-md sm:max-w-none mx-auto"
+          role="tablist"
+          aria-label="POD Text Suite Tools"
+        >
           {SUITE_TOOLS.map((tool) => {
             const selected = tool.id === activeId;
             return (
@@ -604,10 +608,10 @@ export const InteractiveStudioSection: React.FC<InteractiveStudioSectionProps> =
                 role="tab"
                 aria-selected={selected}
                 onClick={() => handleManualSelect(tool.id)}
-                className={`relative rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                className={`relative rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-center transition-colors cursor-pointer ${
                   selected
                     ? 'text-white'
-                    : 'text-neutral-600 hover:bg-slate-100'
+                    : 'text-neutral-600 bg-neutral-100/80 sm:bg-transparent hover:bg-slate-100'
                 }`}
               >
                 {selected && (
@@ -625,7 +629,7 @@ export const InteractiveStudioSection: React.FC<InteractiveStudioSectionProps> =
           <button
             type="button"
             onClick={() => setAutoTour((v) => !v)}
-            className={`inline-flex items-center space-x-1.5 rounded-xl border px-3 sm:px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
+            className={`inline-flex items-center justify-center space-x-1.5 rounded-xl border px-3 sm:px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
               autoTour
                 ? 'border-[#7565f5] bg-[#f4f3ff] text-[#6b5ce7]'
                 : 'border-neutral-200/90 bg-[#f4f4f7] text-neutral-600 hover:border-[#8b7df8]'
@@ -636,7 +640,7 @@ export const InteractiveStudioSection: React.FC<InteractiveStudioSectionProps> =
           </button>
         </div>
 
-        {/* Main Tool Workbench (Tight Equal-Height Fit) */}
+        {/* Main Tool Workbench (Mobile Image-First, Equal-Height Desktop) */}
         <div className="bg-white/90 backdrop-blur-md rounded-2xl border border-neutral-200/90 shadow-sm p-4 sm:p-7">
           <AnimatePresence mode="wait">
             <motion.div
@@ -647,7 +651,7 @@ export const InteractiveStudioSection: React.FC<InteractiveStudioSectionProps> =
               transition={{ duration: 0.24, ease: EASE_POD }}
               className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch"
             >
-              <div className="lg:col-span-5 space-y-4">
+              <div className="order-2 lg:order-1 lg:col-span-5 space-y-4">
                 <div className="space-y-1.5">
                   <span className="inline-block rounded-lg bg-[#f4f3ff] px-2.5 py-1 text-[11px] font-bold text-[#7565f5]">
                     {activeTool.badge}
@@ -706,7 +710,7 @@ export const InteractiveStudioSection: React.FC<InteractiveStudioSectionProps> =
                 </ul>
               </div>
 
-              <div className="lg:col-span-7 flex flex-col">
+              <div className="order-1 lg:order-2 lg:col-span-7 flex flex-col">
                 {activeTool.id === 'align' && <AlignDemo />}
                 {activeTool.id === 'border' && <BorderDemo />}
                 {activeTool.id === 'convert' && <ConvertDemo />}

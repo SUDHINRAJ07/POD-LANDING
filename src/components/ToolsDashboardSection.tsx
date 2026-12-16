@@ -39,7 +39,7 @@ export const ToolsDashboardSection: React.FC<ToolsDashboardSectionProps> = ({
             POD PDF Editor Suite
           </h2>
           <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-            Pick any of the 5 built-in print optimization tools below to inspect its workflow and output.
+            Pick any tool below to preview its output.
           </p>
         </Reveal>
 
@@ -103,7 +103,7 @@ export const ToolsDashboardSection: React.FC<ToolsDashboardSectionProps> = ({
                   Fast Book Processing
                 </h3>
                 <p className="text-sm text-neutral-600 leading-relaxed">
-                  Monitor live page progress with Pause, Stop, and Reset controls until every page completes cleanly.
+                  Track live progress with Pause, Stop, and Reset controls.
                 </p>
               </div>
 
