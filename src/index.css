@@ -4,12 +4,12 @@
 
 @layer base {
   :root {
-    --pod-indigo-banner: #473dd3;
-    --pod-indigo-600: #4f46e5;
-    --pod-violet-accent: #5b46f6;
-    --pod-obsidian: #080c16;
-    --pod-obsidian-card: #0e1424;
-    --pod-obsidian-input: #131b2e;
+    --pod-indigo-banner: #b45309;
+    --pod-indigo-600: #9a3412;
+    --pod-violet-accent: #d97706;
+    --pod-obsidian: #2c221a;
+    --pod-obsidian-card: #fffdf9;
+    --pod-obsidian-input: #f5efe6;
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
     --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
   }
@@ -30,17 +30,18 @@
   }
 }
 
-/* Signature POD Text Suite Hero Banner Gradient */
+/* Warm Parchment Linen & Soft Beige Frosted Hero Gradient (matching #e2d3c2 / #decfbe / #d8cab9) */
 .pod-hero-gradient {
-  background: radial-gradient(circle at 12% 88%, rgba(91, 70, 246, 0.35), transparent 45%),
-    radial-gradient(circle at 88% 20%, rgba(71, 61, 211, 0.45), transparent 48%),
-    linear-gradient(135deg, #080c16 0%, #0e1424 45%, #231f6e 80%, #473dd3 100%);
+  background: radial-gradient(circle at 14% 22%, rgba(226, 211, 194, 0.72), transparent 50%),
+    radial-gradient(circle at 86% 20%, rgba(216, 202, 185, 0.65), transparent 48%),
+    radial-gradient(circle at 72% 84%, rgba(222, 207, 190, 0.58), transparent 50%),
+    linear-gradient(135deg, #fcfaf7 0%, #f5efe6 48%, #ede3d6 100%);
 }
 
-/* Subtle studio grid dots echoing POD Text Suite lock-screen canvas */
+/* Subtle warm editorial dot grid */
 .pod-studio-dots {
-  background-image: radial-gradient(rgba(140, 160, 255, 0.14) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background-image: radial-gradient(rgba(120, 96, 72, 0.11) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 /* Button shimmer sweep for primary CTAs */
@@ -88,7 +89,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #d8cab9;
   border-radius: 9999px;
 }
 
@@ -97,5 +98,5 @@ html.dark ::-webkit-scrollbar-thumb {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #6366f1;
+  background: #b45309;
 }

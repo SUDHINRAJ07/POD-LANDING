@@ -25,7 +25,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       initial={{ y: -16, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.45, ease: EASE_POD }}
-      className="sticky top-0 z-40 h-[72px] bg-white/85 dark:bg-[#0e1424]/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors"
+      className="sticky top-0 z-40 h-[72px] bg-[#fcfaf7]/80 backdrop-blur-xl border-b border-[#e2d3c2]/80 shadow-sm transition-colors"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8 h-full flex items-center justify-between">
         {/* POD Text Suite Brand Lockup */}
@@ -47,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               key={item.href}
               href={item.href}
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800 transition-colors"
+              className="px-3.5 py-2 rounded-xl text-xs font-semibold text-stone-600 hover:text-amber-800 hover:bg-[#f2e9dc]/70 transition-colors"
             >
               {item.label}
             </a>
@@ -59,7 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenModal}
-            className="rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-xs font-bold text-white shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
+            className="rounded-xl bg-gradient-to-r from-amber-700 to-orange-700 hover:from-amber-800 hover:to-orange-800 px-4 py-2 text-xs font-bold text-white shadow-md shadow-amber-900/15 transition-all cursor-pointer"
           >
             Outputs Guide
           </button>
@@ -72,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle mobile menu"
             aria-expanded={mobileOpen}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer"
+            className="p-2 rounded-xl border border-[#d8cab9] bg-white/80 text-stone-700 cursor-pointer"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -81,13 +81,13 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden bg-white dark:bg-[#0e1424] border-b border-slate-200 dark:border-slate-800 px-5 py-4 space-y-2 shadow-xl">
+        <div className="md:hidden bg-[#fcfaf7]/95 backdrop-blur-xl border-b border-[#e2d3c2] px-5 py-4 space-y-2 shadow-xl">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="block rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="block rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone-700 hover:bg-[#f2e9dc] hover:text-amber-800"
             >
               {item.label}
             </a>
@@ -98,7 +98,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               setMobileOpen(false);
               onOpenModal();
             }}
-            className="w-full mt-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white"
+            className="w-full mt-2 rounded-xl bg-gradient-to-r from-amber-700 to-orange-700 px-4 py-2.5 text-xs font-bold text-white"
           >
             Outputs Guide
           </button>
