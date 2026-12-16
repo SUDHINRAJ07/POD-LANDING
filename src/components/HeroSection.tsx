@@ -83,13 +83,13 @@ const BeforeAfterSheet: React.FC<{
       initial={{ opacity: 0.72, scale: 0.96, y: 10 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={SPRING_TACTILE}
-      className="relative h-[304px] w-[220px] sm:h-[378px] sm:w-[274px] rounded-2xl bg-white border border-[#d8cab9] shadow-[0_24px_60px_-15px_rgba(120,82,45,0.22)] overflow-hidden select-none"
+      className="relative h-[304px] w-[220px] sm:h-[378px] sm:w-[274px] rounded-2xl bg-white border border-neutral-200 shadow-[0_24px_60px_-15px_rgba(117,101,245,0.24)] overflow-hidden select-none"
     >
       {/* Folded top-right page corner */}
-      <div className="absolute top-0 right-0 w-7 h-7 bg-[#f5efe6] border-b border-l border-[#d8cab9] rounded-bl-lg z-30" />
+      <div className="absolute top-0 right-0 w-7 h-7 bg-[#f4f3ff] border-b border-l border-neutral-200 rounded-bl-lg z-30" />
 
       {/* Crisp Terracotta-Amber PDF Ribbon */}
-      <div className="absolute -left-1 top-8 z-30 rounded-r-lg bg-gradient-to-r from-[#9a3412] via-orange-600 to-amber-600 px-3.5 py-1 text-[11px] font-black text-white uppercase tracking-wider shadow-md">
+      <div className="absolute -left-1 top-8 z-30 rounded-r-lg bg-gradient-to-r from-[#6c7df7] via-[#7565f5] to-[#a855f7] px-3.5 py-1 text-[11px] font-black text-white uppercase tracking-wider shadow-md">
         PDF
       </div>
 
@@ -99,19 +99,19 @@ const BeforeAfterSheet: React.FC<{
           afterComplete
             ? 'bg-emerald-50 border border-emerald-200 text-emerald-700'
             : sweeping
-            ? 'bg-amber-50 border border-amber-300 text-amber-800'
-            : 'bg-[#f5efe6] border border-[#d8cab9] text-stone-700'
+            ? 'bg-[#f4f3ff] border border-[#c7bfff] text-[#6b5ce7]'
+            : 'bg-[#f4f3ff] border border-neutral-200 text-neutral-700'
         }`}
       >
         {phaseLabel}
       </span>
 
-      {/* BEFORE LAYER (Warm Raw Aged Parchment Scan #dfd2c0) */}
-      <div className="absolute inset-0 bg-[#dfd2c0] p-5 text-stone-800">
+      {/* BEFORE LAYER (Raw Aged Paper Input) */}
+      <div className="absolute inset-0 bg-[#edeae2] p-5 text-[#1c1c20]">
         {toolId === 'align' && (
           <>
-            <div className="mt-12 px-1 space-y-2.5 font-serif text-[10px] leading-[1.45] text-stone-700/90">
-              <div className="text-center font-bold text-[11px] tracking-wider uppercase text-stone-800">
+            <div className="mt-12 px-1 space-y-2.5 font-serif text-[10px] leading-[1.45] text-neutral-700/90">
+              <div className="text-center font-bold text-[11px] tracking-wider uppercase text-[#1c1c20]">
                 Chapter I
               </div>
               <p>
@@ -129,8 +129,8 @@ const BeforeAfterSheet: React.FC<{
 
         {toolId === 'border' && (
           <div className="relative h-full pt-12">
-            <div className="h-[222px] sm:h-[248px] border border-dashed border-amber-700/45 rounded px-2.5 py-2.5 space-y-2 font-serif text-[9px] sm:text-[9.5px] leading-[1.38] sm:leading-[1.42] text-stone-700/90">
-              <div className="text-center font-bold text-[10.5px] tracking-wider uppercase text-stone-800">
+            <div className="h-[222px] sm:h-[248px] border border-dashed border-amber-700/45 rounded px-2.5 py-2.5 space-y-2 font-serif text-[9px] sm:text-[9.5px] leading-[1.38] sm:leading-[1.42] text-neutral-700/90">
+              <div className="text-center font-bold text-[10.5px] tracking-wider uppercase text-[#1c1c20]">
                 Chapter II
               </div>
               <p>
@@ -147,8 +147,8 @@ const BeforeAfterSheet: React.FC<{
         )}
 
         {toolId === 'convert' && (
-          <div className="mt-12 px-1 space-y-2.5 font-serif text-[10px] leading-[1.45] text-stone-600/75 blur-[0.65px]">
-            <div className="text-center font-bold text-[11px] tracking-wider uppercase text-stone-700">
+          <div className="mt-12 px-1 space-y-2.5 font-serif text-[10px] leading-[1.45] text-neutral-600/75 blur-[0.65px]">
+            <div className="text-center font-bold text-[11px] tracking-wider uppercase text-neutral-700">
               Chapter III
             </div>
             <p>
@@ -157,7 +157,7 @@ const BeforeAfterSheet: React.FC<{
             <p>
               Print presses demand crisp high-contrast letterforms ready for thermal plates and clean ink transfer.
             </p>
-            <span className="block pt-4 text-center font-serif text-xs font-bold text-stone-600">
+            <span className="block pt-4 text-center font-serif text-xs font-bold text-neutral-600">
               150 DPI Draft
             </span>
           </div>
@@ -170,8 +170,8 @@ const BeforeAfterSheet: React.FC<{
             <span className="absolute top-16 left-5 w-1.5 h-1.5 rounded-full bg-stone-700/75" />
             <span className="absolute bottom-20 right-4 w-1.5 h-1.5 rounded-full bg-stone-700/75" />
             <span className="absolute top-36 right-5 w-0.5 h-4 bg-stone-700/60" />
-            <div className="mt-12 pl-3 pr-1 space-y-2.5 font-serif text-[10px] leading-[1.45] text-stone-700/90">
-              <div className="text-center font-bold text-[11px] tracking-wider uppercase text-stone-800">
+            <div className="mt-12 pl-3 pr-1 space-y-2.5 font-serif text-[10px] leading-[1.45] text-neutral-700/90">
+              <div className="text-center font-bold text-[11px] tracking-wider uppercase text-[#1c1c20]">
                 Chapter IV
               </div>
               <p>
@@ -187,10 +187,10 @@ const BeforeAfterSheet: React.FC<{
         {toolId === 'resize' && (
           <div className="h-full pt-12 flex items-start justify-center">
             <div
-              className="w-full border border-dashed border-amber-700/50 rounded px-3 py-3 space-y-2.5 font-serif text-[9.5px] leading-[1.4] text-stone-700/90 origin-center"
+              className="w-full border border-dashed border-amber-700/50 rounded px-3 py-3 space-y-2.5 font-serif text-[9.5px] leading-[1.4] text-neutral-700/90 origin-center"
               style={{ transform: 'scaleX(1.03) scaleY(0.95) rotate(-1deg)' }}
             >
-              <div className="text-center font-bold text-[10.5px] tracking-wider uppercase text-stone-800">
+              <div className="text-center font-bold text-[10.5px] tracking-wider uppercase text-[#1c1c20]">
                 Chapter V
               </div>
               <p>
@@ -215,7 +215,7 @@ const BeforeAfterSheet: React.FC<{
         {toolId === 'align' && (
           <>
             <div className="mt-12 px-1 space-y-2.5 font-serif text-[10px] leading-[1.45] text-slate-800">
-              <div className="text-center font-bold text-[11px] tracking-wider uppercase text-stone-900">
+              <div className="text-center font-bold text-[11px] tracking-wider uppercase text-[#141416]">
                 Chapter I
               </div>
               <p>
@@ -225,8 +225,8 @@ const BeforeAfterSheet: React.FC<{
                 Raw scanned manuscripts often carry shifted folios bouncing left or drifting above the reading baseline.
               </p>
             </div>
-            <div className="absolute bottom-8 inset-x-4 border-t border-dashed border-amber-600/70" />
-            <span className="absolute bottom-3 inset-x-0 text-center font-mono-code text-sm font-bold text-amber-800">
+            <div className="absolute bottom-8 inset-x-4 border-t border-dashed border-[#7565f5]/70" />
+            <span className="absolute bottom-3 inset-x-0 text-center font-mono-code text-sm font-bold text-[#6b5ce7]">
               102 &bull; Locked
             </span>
           </>
@@ -234,16 +234,16 @@ const BeforeAfterSheet: React.FC<{
 
         {toolId === 'border' && (
           <div className="h-full pt-12 pb-2 px-1 sm:px-2 flex flex-col justify-between">
-            <div className="h-[222px] sm:h-[248px] border border-dashed border-amber-600/70 rounded-lg p-3 sm:p-4 bg-[#faf6f0]/75 flex flex-col justify-between font-serif text-[9px] sm:text-[9.5px] leading-[1.38] sm:leading-[1.42] text-stone-800">
+            <div className="h-[222px] sm:h-[248px] border border-dashed border-[#7565f5]/70 rounded-lg p-3 sm:p-4 bg-[#ececef]/75 flex flex-col justify-between font-serif text-[9px] sm:text-[9.5px] leading-[1.38] sm:leading-[1.42] text-[#1c1c20]">
               <div className="space-y-2.5">
-                <div className="text-center font-bold text-[10.5px] tracking-wider uppercase text-stone-900">
+                <div className="text-center font-bold text-[10.5px] tracking-wider uppercase text-[#141416]">
                   Chapter II
                 </div>
                 <p>
                   Balanced millimeter gutters keep every letterform safely clear of spine folds and press trim edges.
                 </p>
               </div>
-              <div className="font-mono-code text-[8.5px] font-bold text-amber-800 text-center bg-white/95 rounded py-1 border border-[#e2d3c2]">
+              <div className="font-mono-code text-[8.5px] font-bold text-[#6b5ce7] text-center bg-white/95 rounded py-1 border border-neutral-200/90">
                 +12 mm Spine Gutter
               </div>
             </div>
@@ -252,7 +252,7 @@ const BeforeAfterSheet: React.FC<{
 
         {toolId === 'convert' && (
           <div className="mt-12 px-1 space-y-2.5 font-serif text-[10px] leading-[1.45] text-stone-950">
-            <div className="text-center font-bold text-[11px] tracking-wider uppercase text-stone-900">
+            <div className="text-center font-bold text-[11px] tracking-wider uppercase text-[#141416]">
               Chapter III
             </div>
             <p className="font-medium">
@@ -277,7 +277,7 @@ const BeforeAfterSheet: React.FC<{
               <span className="absolute -bottom-0.5 -left-0.5 w-2.5 h-2.5 border-b-2 border-l-2 border-emerald-500" />
               <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 border-b-2 border-r-2 border-emerald-500" />
               <div className="space-y-2.5">
-                <div className="text-center font-bold text-[10.5px] tracking-wider uppercase text-stone-900">
+                <div className="text-center font-bold text-[10.5px] tracking-wider uppercase text-[#141416]">
                   Chapter IV
                 </div>
                 <p>
@@ -293,16 +293,16 @@ const BeforeAfterSheet: React.FC<{
 
         {toolId === 'resize' && (
           <div className="h-full pt-12 pb-2 flex items-start justify-center">
-            <div className="w-[164px] h-[222px] sm:w-[186px] sm:h-[248px] border-2 border-amber-700/70 rounded-lg bg-[#faf6f0]/65 p-3 sm:p-3.5 flex flex-col justify-between">
-              <div className="space-y-2.5 font-serif text-[9.5px] leading-[1.4] text-stone-800">
-                <div className="text-center font-bold text-[10.5px] tracking-wider uppercase text-stone-900">
+            <div className="w-[164px] h-[222px] sm:w-[186px] sm:h-[248px] border-2 border-[#7565f5]/75 rounded-lg bg-[#ececef]/65 p-3 sm:p-3.5 flex flex-col justify-between">
+              <div className="space-y-2.5 font-serif text-[9.5px] leading-[1.4] text-[#1c1c20]">
+                <div className="text-center font-bold text-[10.5px] tracking-wider uppercase text-[#141416]">
                   Chapter V
                 </div>
                 <p>
                   Proportionally centered onto standard book trim without stretching or distorting typography.
                 </p>
               </div>
-              <div className="text-center font-mono-code text-[9px] font-bold text-amber-800 bg-[#f5efe6] rounded py-1 border border-[#e2d3c2]">
+              <div className="text-center font-mono-code text-[9px] font-bold text-[#6b5ce7] bg-[#f4f3ff] rounded py-1 border border-neutral-200/90">
                 A5 &bull; 148 &times; 210 mm
               </div>
             </div>
@@ -317,9 +317,9 @@ const BeforeAfterSheet: React.FC<{
           style={{ left: `${revealPercent}%` }}
         >
           <div className="absolute inset-y-0 -left-14 w-14 bg-gradient-to-r from-transparent via-amber-400/15 to-orange-400/30" />
-          <div className="h-full w-[2.5px] bg-gradient-to-b from-amber-500 via-orange-600 to-rose-500 shadow-[0_0_16px_rgba(180,83,9,0.7)]" />
-          <span className="absolute top-1 -left-[3px] h-2 w-2 rounded-full bg-amber-500 shadow-[0_0_10px_#d97706]" />
-          <span className="absolute bottom-1 -left-[3px] h-2 w-2 rounded-full bg-orange-600 shadow-[0_0_10px_#ea580c]" />
+          <div className="h-full w-[2.5px] bg-gradient-to-b from-[#60a5fa] via-[#7565f5] to-[#a855f7] shadow-[0_0_16px_rgba(117,101,245,0.75)]" />
+          <span className="absolute top-1 -left-[3px] h-2 w-2 rounded-full bg-[#60a5fa] shadow-[0_0_10px_#6c7df7]" />
+          <span className="absolute bottom-1 -left-[3px] h-2 w-2 rounded-full bg-[#a855f7] shadow-[0_0_10px_#a855f7]" />
         </div>
       )}
 
@@ -332,9 +332,9 @@ const BeforeAfterSheet: React.FC<{
             transition={{ duration: 0.25 }}
             className="pointer-events-none absolute inset-2 z-20"
           >
-            <span className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-amber-600/70 rounded-tl-sm" />
-            <span className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-amber-600/70 rounded-bl-sm" />
-            <span className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-amber-600/70 rounded-br-sm" />
+            <span className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#7565f5]/70 rounded-tl-sm" />
+            <span className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#7565f5]/70 rounded-bl-sm" />
+            <span className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#7565f5]/70 rounded-br-sm" />
           </motion.div>
 
           <motion.div
@@ -457,7 +457,7 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="top"
-      className="relative pod-hero-gradient text-stone-900 pt-10 pb-14 sm:py-24 lg:py-28 border-b border-[#e2d3c2]/80 overflow-hidden"
+      className="relative pod-hero-gradient text-[#141416] pt-10 pb-14 sm:py-24 lg:py-28 border-b border-neutral-200/90/80 overflow-hidden"
     >
       <div className="pointer-events-none absolute inset-0 pod-studio-dots" aria-hidden="true" />
       <PrepressWaveCanvas />
@@ -471,19 +471,19 @@ export const HeroSection: React.FC = () => {
               initial={{ opacity: 0.45, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, ease: EASE_POD }}
-              className="text-[11px] sm:text-sm font-bold italic tracking-[0.12em] sm:tracking-[0.14em] uppercase text-amber-800"
+              className="text-[11px] sm:text-sm font-bold italic tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[#6b5ce7]"
             >
               0{activeIndex + 1} / 05 &bull; {compMeta.eyebrow} &bull; {activeTool.outputFile}
             </motion.p>
 
-            <h1 className="text-[32px] sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-stone-900">
+            <h1 className="text-[32px] sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-[#141416]">
               <span className="block">Optimize. Print.</span>
               <motion.span
                 key={`headline-${activeTool.id}`}
                 initial={{ opacity: 0.45, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.32, ease: EASE_POD }}
-                className="block bg-gradient-to-r from-[#9a3412] via-orange-600 to-amber-600 bg-clip-text text-transparent"
+                className="block bg-gradient-to-r from-[#6c7df7] via-[#7565f5] to-[#a855f7] bg-clip-text text-transparent"
               >
                 {compMeta.headlineVerb}
               </motion.span>
@@ -496,21 +496,21 @@ export const HeroSection: React.FC = () => {
               transition={{ duration: 0.32, ease: EASE_POD }}
               className="space-y-2 max-w-xl"
             >
-              <p className="text-base sm:text-lg font-semibold text-stone-800">
-                {activeTool.title} &mdash; <span className="font-normal text-stone-600">{activeTool.description}</span>
+              <p className="text-base sm:text-lg font-semibold text-[#1c1c20]">
+                {activeTool.title} &mdash; <span className="font-normal text-neutral-600">{activeTool.description}</span>
               </p>
               <p className="text-sm leading-relaxed">
                 <span
                   className={`transition-colors duration-300 ${
-                    !isAfterStage ? 'text-amber-800 font-semibold' : 'text-stone-500'
+                    !isAfterStage ? 'text-amber-700 font-semibold' : 'text-neutral-400'
                   }`}
                 >
                   Before: {activeTool.inputSummary}
                 </span>{' '}
-                <span className="text-stone-400">&rarr;</span>{' '}
+                <span className="text-neutral-400">&rarr;</span>{' '}
                 <span
                   className={`transition-colors duration-300 ${
-                    isAfterStage ? 'text-emerald-700 font-semibold' : 'text-stone-600'
+                    isAfterStage ? 'text-[#6b5ce7] font-semibold' : 'text-neutral-500'
                   }`}
                 >
                   After: {activeTool.outputSummary}
@@ -525,7 +525,7 @@ export const HeroSection: React.FC = () => {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 transition={SPRING_TACTILE}
-                className="btn-shimmer group inline-flex items-center justify-center space-x-2 rounded-lg bg-gradient-to-r from-amber-700 to-orange-700 hover:from-amber-800 hover:to-orange-800 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-amber-900/20 w-full sm:w-auto"
+                className="btn-shimmer group inline-flex items-center justify-center space-x-2 rounded-lg bg-gradient-to-r from-[#141416] to-[#28282d] hover:from-[#222226] hover:to-[#323238] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-black/20 w-full sm:w-auto"
               >
                 <span>Test 5-Tool Studio</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -536,7 +536,7 @@ export const HeroSection: React.FC = () => {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 transition={SPRING_TACTILE}
-                className="inline-flex items-center justify-center rounded-lg border border-[#d8cab9] bg-white/75 hover:bg-white hover:border-amber-700/60 backdrop-blur-md px-6 py-3.5 text-sm font-semibold text-stone-800 transition-colors w-full sm:w-auto shadow-sm"
+                className="inline-flex items-center justify-center rounded-lg border border-neutral-200 bg-white/75 hover:bg-white hover:border-[#7565f5]/60 backdrop-blur-md px-6 py-3.5 text-sm font-semibold text-[#1c1c20] transition-colors w-full sm:w-auto shadow-sm"
               >
                 <span>See 398-Page Run</span>
               </motion.a>
@@ -557,15 +557,15 @@ export const HeroSection: React.FC = () => {
                     >
                       <span
                         className={`block text-[9.5px] sm:text-[10px] font-mono-code font-semibold mb-1.5 transition-colors ${
-                          active ? 'text-amber-800' : 'text-stone-400 group-hover:text-stone-700'
+                          active ? 'text-[#6b5ce7]' : 'text-neutral-400 group-hover:text-neutral-700'
                         }`}
                       >
                         {tool.shortTitle.split(' ')[0]}
                       </span>
-                      <span className="relative block h-[3px] w-full rounded-full bg-[#dfd2c0] overflow-hidden">
+                      <span className="relative block h-[3px] w-full rounded-full bg-[#e6e4f2] overflow-hidden">
                         {active ? (
                           <span
-                            className="absolute inset-y-0 left-0 bg-gradient-to-r from-amber-600 via-orange-600 to-emerald-600"
+                            className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#6c7df7] via-[#7565f5] to-[#a855f7]"
                             style={{ width: `${Math.max(8, revealPercent)}%` }}
                           />
                         ) : null}
@@ -579,7 +579,7 @@ export const HeroSection: React.FC = () => {
                 type="button"
                 onClick={handleTogglePlay}
                 aria-label={autoCycle && manualReveal === null ? 'Pause showcase' : 'Play showcase'}
-                className="inline-flex items-center space-x-1 text-xs font-mono-code text-stone-600 hover:text-amber-800 transition-colors cursor-pointer shrink-0 pt-3"
+                className="inline-flex items-center space-x-1 text-xs font-mono-code text-neutral-600 hover:text-[#6b5ce7] transition-colors cursor-pointer shrink-0 pt-3"
               >
                 {autoCycle && manualReveal === null ? (
                   <Pause className="h-3.5 w-3.5" />
@@ -604,7 +604,7 @@ export const HeroSection: React.FC = () => {
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-amber-200/35 blur-3xl"
+              className="pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#c7c2ff]/35 blur-3xl"
               aria-hidden="true"
             />
 
@@ -620,14 +620,14 @@ export const HeroSection: React.FC = () => {
                 <motion.div
                   animate={prefersReduced ? undefined : { rotate: [10, 12.5, 10] }}
                   transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute inset-0 translate-x-6 -translate-y-3 rounded-2xl bg-[#e8dccd]/75 border border-[#d8cab9] backdrop-blur-md shadow-lg"
+                  className="absolute inset-0 translate-x-6 -translate-y-3 rounded-2xl bg-white/60 border border-neutral-200 backdrop-blur-md shadow-lg"
                 />
 
                 {/* Fanned Translucent Deck Sheet 1 */}
                 <motion.div
                   animate={prefersReduced ? undefined : { rotate: [5, 6.5, 5] }}
                   transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute inset-0 translate-x-3 -translate-y-1.5 rounded-2xl bg-white/75 border border-[#e2d3c2] backdrop-blur-lg shadow-xl"
+                  className="absolute inset-0 translate-x-3 -translate-y-1.5 rounded-2xl bg-white/75 border border-neutral-200/90 backdrop-blur-lg shadow-xl"
                 />
 
                 {/* Levitating Active Proof Sheet */}
@@ -651,10 +651,10 @@ export const HeroSection: React.FC = () => {
                     opacity: { duration: 0.3 },
                     y: { duration: 3.8, repeat: Infinity, ease: 'easeInOut' },
                   }}
-                  className="hidden sm:flex absolute -right-12 top-12 z-30 items-center space-x-2 rounded-xl bg-white/90 backdrop-blur-lg border border-[#d8cab9] px-3 py-1.5 shadow-lg"
+                  className="hidden sm:flex absolute -right-12 top-12 z-30 items-center space-x-2 rounded-xl bg-white/90 backdrop-blur-lg border border-neutral-200 px-3 py-1.5 shadow-lg"
                 >
-                  <span className="w-2 h-2 rounded-full bg-amber-600 animate-pulse" />
-                  <span className="font-mono-code text-[11px] font-bold text-stone-800">
+                  <span className="w-2 h-2 rounded-full bg-[#7565f5] animate-pulse" />
+                  <span className="font-mono-code text-[11px] font-bold text-[#1c1c20]">
                     {compMeta.chipMetric}
                   </span>
                 </motion.div>
@@ -663,10 +663,10 @@ export const HeroSection: React.FC = () => {
                 <motion.div
                   animate={prefersReduced ? undefined : { y: [0, 5, 0] }}
                   transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-                  className="hidden sm:flex absolute -left-11 bottom-12 z-30 items-center space-x-1.5 rounded-xl bg-white/90 backdrop-blur-lg border border-[#d8cab9] px-3 py-1.5 shadow-lg"
+                  className="hidden sm:flex absolute -left-11 bottom-12 z-30 items-center space-x-1.5 rounded-xl bg-white/90 backdrop-blur-lg border border-neutral-200 px-3 py-1.5 shadow-lg"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-amber-700" />
-                  <span className="font-mono-code text-[11px] font-bold text-stone-800">
+                  <Sparkles className="h-3.5 w-3.5 text-[#7565f5]" />
+                  <span className="font-mono-code text-[11px] font-bold text-[#1c1c20]">
                     398p &bull; 2.25m
                   </span>
                 </motion.div>
@@ -677,7 +677,7 @@ export const HeroSection: React.FC = () => {
                 <div className="flex items-center space-x-2.5">
                   <span
                     className={`text-[10px] font-mono-code font-bold shrink-0 transition-colors ${
-                      !isAfterStage ? 'text-amber-800' : 'text-stone-400'
+                      !isAfterStage ? 'text-amber-700' : 'text-neutral-400'
                     }`}
                   >
                     {compMeta.beforeLabel}
@@ -692,18 +692,18 @@ export const HeroSection: React.FC = () => {
                       setAutoCycle(false);
                       setManualReveal(Number(e.target.value));
                     }}
-                    className="w-full accent-amber-700 h-1.5 cursor-pointer"
+                    className="w-full accent-[#7565f5] h-1.5 cursor-pointer"
                   />
                   <span
                     className={`text-[10px] font-mono-code font-bold shrink-0 transition-colors ${
-                      isAfterStage ? 'text-emerald-700' : 'text-stone-400'
+                      isAfterStage ? 'text-[#6b5ce7]' : 'text-neutral-400'
                     }`}
                   >
                     {compMeta.afterLabel}
                   </span>
                 </div>
 
-                <p className="text-xs font-mono-code text-stone-600">
+                <p className="text-xs font-mono-code text-neutral-600">
                   {activeTool.outputFile} &bull; 398 Pages in 2.25m &bull; 600 DPI
                 </p>
               </div>

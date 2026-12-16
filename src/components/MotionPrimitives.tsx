@@ -69,7 +69,7 @@ export const SpotlightCard: React.FC<{
     mouseY.set(-300);
   };
 
-  const spotlightBg = useMotionTemplate`radial-gradient(280px circle at ${mouseX}px ${mouseY}px, rgba(180, 83, 9, 0.11), transparent 75%)`;
+  const spotlightBg = useMotionTemplate`radial-gradient(280px circle at ${mouseX}px ${mouseY}px, rgba(117, 101, 245, 0.11), transparent 75%)`;
 
   return (
     <motion.div
@@ -151,15 +151,15 @@ export const PrepressWaveCanvas: React.FC = () => {
       t += 0.014;
       ctx.clearRect(0, 0, width, height);
 
-      drawBundle(0.68, 28, 0.0038, 0, 'rgba(154, 118, 84, 0.18)', 5);
-      drawBundle(0.45, 34, 0.0044, 1.9, 'rgba(180, 83, 9, 0.11)', 4);
+      drawBundle(0.68, 28, 0.0038, 0, 'rgba(117, 101, 245, 0.14)', 5);
+      drawBundle(0.45, 34, 0.0044, 1.9, 'rgba(167, 139, 250, 0.14)', 4);
 
       particles.forEach((p, idx) => {
         p.y -= p.speed;
         if (p.y < -0.05) p.y = 1.05;
         const px = p.x * width + Math.sin(t + idx) * 12;
         const py = p.y * height;
-        ctx.fillStyle = idx % 3 === 0 ? 'rgba(180, 83, 9, 0.25)' : 'rgba(140, 112, 82, 0.28)';
+        ctx.fillStyle = idx % 3 === 0 ? 'rgba(139, 92, 246, 0.25)' : 'rgba(107, 124, 245, 0.26)';
         ctx.beginPath();
         ctx.arc(px, py, p.r, 0, Math.PI * 2);
         ctx.fill();
@@ -197,7 +197,7 @@ export const ScrollProgressBar: React.FC = () => {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 z-50 h-[3px] origin-left bg-gradient-to-r from-amber-700 via-orange-600 to-stone-700"
+      className="fixed top-0 left-0 right-0 z-50 h-[3px] origin-left bg-gradient-to-r from-[#6c7df7] via-[#7c66f5] to-[#b06df8]"
       aria-hidden="true"
     />
   );
@@ -226,7 +226,7 @@ export const ScrollUpButton: React.FC = () => {
           transition={{ duration: 0.22 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Scroll to top"
-          className="fixed bottom-5 right-5 z-40 flex h-9 w-9 items-center justify-center rounded-xl bg-amber-700 hover:bg-amber-800 text-white shadow-lg shadow-amber-900/20 transition-colors cursor-pointer"
+          className="fixed bottom-5 right-5 z-40 flex h-9 w-9 items-center justify-center rounded-xl bg-[#141416] hover:bg-[#7565f5] text-white shadow-lg shadow-black/20 transition-colors cursor-pointer"
         >
           <ArrowUp className="h-4 w-4" />
         </motion.button>

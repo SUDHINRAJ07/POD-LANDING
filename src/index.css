@@ -4,12 +4,12 @@
 
 @layer base {
   :root {
-    --pod-indigo-banner: #b45309;
-    --pod-indigo-600: #9a3412;
-    --pod-violet-accent: #d97706;
-    --pod-obsidian: #2c221a;
-    --pod-obsidian-card: #fffdf9;
-    --pod-obsidian-input: #f5efe6;
+    --pod-indigo-banner: #7565f5;
+    --pod-indigo-600: #6b5ce7;
+    --pod-violet-accent: #8b5cf6;
+    --pod-obsidian: #141416;
+    --pod-obsidian-card: #ffffff;
+    --pod-obsidian-input: #f4f4f7;
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
     --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
   }
@@ -30,18 +30,18 @@
   }
 }
 
-/* Warm Parchment Linen & Soft Beige Frosted Hero Gradient (matching #e2d3c2 / #decfbe / #d8cab9) */
+/* Lighter Cool Mist Architectural Gradient with Backlit Bottom Periwinkle Glow */
 .pod-hero-gradient {
-  background: radial-gradient(circle at 14% 22%, rgba(226, 211, 194, 0.72), transparent 50%),
-    radial-gradient(circle at 86% 20%, rgba(216, 202, 185, 0.65), transparent 48%),
-    radial-gradient(circle at 72% 84%, rgba(222, 207, 190, 0.58), transparent 50%),
-    linear-gradient(135deg, #fcfaf7 0%, #f5efe6 48%, #ede3d6 100%);
+  background: radial-gradient(circle at 22% 92%, rgba(124, 138, 255, 0.28), transparent 46%),
+    radial-gradient(circle at 76% 92%, rgba(192, 132, 252, 0.24), transparent 46%),
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.72), transparent 55%),
+    linear-gradient(180deg, #e7e7ea 0%, #ededf0 55%, #e6e5ef 100%);
 }
 
-/* Subtle warm editorial dot grid */
+/* Subtle architectural dot grid matching Lighter */
 .pod-studio-dots {
-  background-image: radial-gradient(rgba(120, 96, 72, 0.11) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-image: radial-gradient(rgba(17, 17, 20, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* Button shimmer sweep for primary CTAs */
@@ -89,7 +89,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d8cab9;
+  background: #c7c7cf;
   border-radius: 9999px;
 }
 
@@ -98,5 +98,5 @@ html.dark ::-webkit-scrollbar-thumb {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b45309;
+  background: #7565f5;
 }

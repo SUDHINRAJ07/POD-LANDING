@@ -28,53 +28,53 @@ export const FooterAndModalSection: React.FC<FooterAndModalSectionProps> = ({
   return (
     <>
       {/* Warm Linen Parchment Frosted Glass Footer */}
-      <footer className="bg-gradient-to-b from-[#fffdf9]/90 via-[#f6efe6]/90 to-[#ece0d1]/85 backdrop-blur-xl text-stone-600 border-t border-[#e2d3c2] pt-14 sm:pt-16 pb-20">
+      <footer className="bg-gradient-to-b from-white/90 via-[#ececef]/90 to-[#e4e3f2]/85 backdrop-blur-xl text-neutral-600 border-t border-neutral-200/90 pt-14 sm:pt-16 pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12">
             <div className="lg:col-span-5 space-y-4">
               <div className="flex items-center space-x-3">
                 <PodBrandMark className="h-13 w-13 shrink-0" />
                 <div>
-                  <span className="text-sm font-bold text-stone-900 uppercase tracking-wide">
+                  <span className="text-sm font-bold text-[#141416] uppercase tracking-wide">
                     POD TEXT SUITE
                   </span>
-                  <p className="text-[11px] text-stone-500">Print Optimization Studio v1.0.2</p>
+                  <p className="text-[11px] text-neutral-500">Print Optimization Studio v1.0.2</p>
                 </div>
               </div>
-              <p className="text-sm text-stone-600 leading-relaxed max-w-sm">
+              <p className="text-sm text-neutral-600 leading-relaxed max-w-sm">
                 100% offline Windows studio for aligning page numbers, cropping scanner edges, adding millimeter borders, converting to 600 DPI, and resizing book templates.
               </p>
               <button
                 type="button"
                 onClick={onOpenModal}
-                className="inline-flex items-center rounded-xl bg-gradient-to-r from-amber-700 to-orange-700 hover:from-amber-800 hover:to-orange-800 px-4 py-2 text-xs font-bold text-white shadow-sm transition-colors cursor-pointer"
+                className="inline-flex items-center rounded-xl bg-gradient-to-r from-[#141416] to-[#28282d] hover:from-[#222226] hover:to-[#323238] px-4 py-2 text-xs font-bold text-white shadow-sm transition-colors cursor-pointer"
               >
                 View All 5 Outputs
               </button>
             </div>
 
             <div className="lg:col-span-4 space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-amber-800">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#6b5ce7]">
                 5 Built-In Tools
               </h4>
-              <ul className="space-y-2 text-sm text-stone-700">
+              <ul className="space-y-2 text-sm text-neutral-700">
                 {SUITE_TOOLS.map((t) => (
                   <li key={t.id} className="flex items-center justify-between max-w-xs">
-                    <a href="#studio" className="hover:text-amber-800 transition-colors">
+                    <a href="#studio" className="hover:text-[#6b5ce7] transition-colors">
                       {t.title}
                     </a>
-                    <span className="font-mono-code text-xs text-stone-400">{t.outputFile}</span>
+                    <span className="font-mono-code text-xs text-neutral-400">{t.outputFile}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
             <div className="lg:col-span-3 space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-amber-800">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#6b5ce7]">
                 Workspace Status
               </h4>
-              <div className="rounded-xl bg-[#fffdf9]/85 backdrop-blur-md border border-[#d8cab9] p-4 space-y-2 shadow-sm">
-                <div className="flex items-center justify-between text-xs font-bold text-stone-900">
+              <div className="rounded-xl bg-white/85 backdrop-blur-md border border-neutral-200 p-4 space-y-2 shadow-sm">
+                <div className="flex items-center justify-between text-xs font-bold text-[#141416]">
                   <div className="flex items-center space-x-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     <span>POD TEXT TOOL</span>
@@ -83,14 +83,14 @@ export const FooterAndModalSection: React.FC<FooterAndModalSectionProps> = ({
                     Active
                   </span>
                 </div>
-                <p className="font-mono-code text-[11px] text-stone-500">
+                <p className="font-mono-code text-[11px] text-neutral-500">
                   Offline Windows Studio • 600 DPI
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="border-t border-[#d8cab9] pt-6 pr-14 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+          <div className="border-t border-neutral-200 pt-6 pr-14 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
             <div>&copy; 2026 POD Suite Technologies — POD Text Suite v1.0.2</div>
             <div>Ready for Amazon KDP, IngramSpark &amp; Print Presses</div>
           </div>
@@ -147,10 +147,10 @@ export const FooterAndModalSection: React.FC<FooterAndModalSectionProps> = ({
                     className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-700 px-3.5 sm:px-4 py-3 text-xs"
                   >
                     <div className="flex items-center space-x-2 font-semibold text-slate-800 dark:text-white">
-                      <CheckCircle2 className="h-4 w-4 text-amber-700" />
+                      <CheckCircle2 className="h-4 w-4 text-[#7565f5]" />
                       <span>{t.title}</span>
                     </div>
-                    <span className="font-mono-code font-bold text-amber-800">
+                    <span className="font-mono-code font-bold text-[#6b5ce7]">
                       {t.outputFile}
                     </span>
                   </div>
@@ -161,7 +161,7 @@ export const FooterAndModalSection: React.FC<FooterAndModalSectionProps> = ({
                 <button
                   type="button"
                   onClick={onCloseModal}
-                  className="rounded-xl bg-gradient-to-r from-amber-700 to-orange-700 hover:from-amber-800 hover:to-orange-800 px-5 py-2.5 text-xs font-bold text-white cursor-pointer"
+                  className="rounded-xl bg-gradient-to-r from-[#141416] to-[#28282d] hover:from-[#222226] hover:to-[#323238] px-5 py-2.5 text-xs font-bold text-white cursor-pointer"
                 >
                   Close
                 </button>

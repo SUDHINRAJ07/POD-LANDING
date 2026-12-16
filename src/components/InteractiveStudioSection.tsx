@@ -43,15 +43,15 @@ const AlignDemo: React.FC = () => {
   return (
     <div className="h-full flex flex-col space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider">
+        <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
           6-Zone Page Number Alignment
         </span>
-        <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-[#e2d3c2]">
+        <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-neutral-200/90">
           <button
             type="button"
             onClick={() => toggleLock(false)}
             className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-              !locked ? 'bg-white text-amber-600 shadow-sm' : 'text-stone-500'
+              !locked ? 'bg-white text-[#7565f5] shadow-sm' : 'text-neutral-500'
             }`}
           >
             Raw Scattered
@@ -60,7 +60,7 @@ const AlignDemo: React.FC = () => {
             type="button"
             onClick={() => toggleLock(true)}
             className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-              locked ? 'bg-amber-700 text-white shadow-sm' : 'text-stone-500'
+              locked ? 'bg-[#7565f5] text-white shadow-sm' : 'text-neutral-500'
             }`}
           >
             Aligned Output
@@ -69,21 +69,21 @@ const AlignDemo: React.FC = () => {
       </div>
 
       {/* Single Clean Fitted 6-Zone Book Page Stage (No 3 Mini Cards) */}
-      <div className="relative flex-1 rounded-2xl border border-[#e2d3c2] bg-[#faf6f0]/80 p-4 sm:p-5 flex flex-col justify-between gap-4 overflow-hidden">
+      <div className="relative flex-1 rounded-2xl border border-neutral-200/90 bg-[#f4f4f7]/80 p-4 sm:p-5 flex flex-col justify-between gap-4 overflow-hidden">
         <motion.div
           key={scanTrigger}
           initial={{ top: '0%', opacity: scanTrigger > 0 ? 0.9 : 0 }}
           animate={{ top: '100%', opacity: 0 }}
           transition={{ duration: 0.75, ease: 'easeOut' }}
-          className="pointer-events-none absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-amber-600 to-transparent shadow-[0_0_12px_#b45309] z-20"
+          className="pointer-events-none absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#7565f5] to-transparent shadow-[0_0_12px_#7565f5] z-20"
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center flex-1">
           {/* Clean Single Typeset PDF Sheet */}
           <div className="sm:col-span-6 flex justify-center">
-            <div className="relative h-[246px] w-[190px] rounded-xl bg-white border border-[#e2d3c2] shadow-md p-4 flex flex-col justify-between overflow-hidden">
+            <div className="relative h-[246px] w-[190px] rounded-xl bg-white border border-neutral-200/90 shadow-md p-4 flex flex-col justify-between overflow-hidden">
               {/* Top Folio Zone */}
-              <div className={`relative h-7 flex items-center ${alignClass} border-b border-dashed border-[#e2d3c2]`}>
+              <div className={`relative h-7 flex items-center ${alignClass} border-b border-dashed border-neutral-200/90`}>
                 {isTop && (
                   <motion.span
                     animate={{
@@ -93,7 +93,7 @@ const AlignDemo: React.FC = () => {
                     }}
                     transition={SPRING_TACTILE}
                     className={`rounded-md px-2 py-0.5 font-mono-code text-[11px] font-bold ${
-                      locked ? 'bg-amber-700 text-white shadow-sm' : 'bg-amber-100 text-amber-800'
+                      locked ? 'bg-[#7565f5] text-white shadow-sm' : 'bg-amber-100 text-[#6b5ce7]'
                     }`}
                   >
                     102
@@ -102,20 +102,20 @@ const AlignDemo: React.FC = () => {
               </div>
 
               {/* Crisp Typeset Prose */}
-              <div className="space-y-1.5 font-serif text-[8.5px] leading-[1.4] text-stone-700 py-2">
-                <div className="text-center font-bold text-[9.5px] tracking-wider uppercase text-stone-900">
+              <div className="space-y-1.5 font-serif text-[8.5px] leading-[1.4] text-neutral-700 py-2">
+                <div className="text-center font-bold text-[9.5px] tracking-wider uppercase text-[#141416]">
                   Chapter I
                 </div>
                 <p>
                   Careful typography guides the reader smoothly down every column with balanced margins.
                 </p>
-                <p className="pt-1 text-[8px] italic text-amber-700 border-t border-slate-100">
+                <p className="pt-1 text-[8px] italic text-[#7565f5] border-t border-slate-100">
                   1. Body text &amp; footnotes remain completely untouched.
                 </p>
               </div>
 
               {/* Bottom Folio Zone */}
-              <div className={`relative h-7 flex items-center ${alignClass} border-t border-dashed border-[#e2d3c2]`}>
+              <div className={`relative h-7 flex items-center ${alignClass} border-t border-dashed border-neutral-200/90`}>
                 {!isTop && (
                   <motion.span
                     animate={{
@@ -125,7 +125,7 @@ const AlignDemo: React.FC = () => {
                     }}
                     transition={SPRING_TACTILE}
                     className={`rounded-md px-2 py-0.5 font-mono-code text-[11px] font-bold ${
-                      locked ? 'bg-amber-700 text-white shadow-sm' : 'bg-amber-100 text-amber-800'
+                      locked ? 'bg-[#7565f5] text-white shadow-sm' : 'bg-amber-100 text-[#6b5ce7]'
                     }`}
                   >
                     102
@@ -137,7 +137,7 @@ const AlignDemo: React.FC = () => {
 
           {/* 6-Zone Position Selector */}
           <div className="sm:col-span-6 space-y-2.5">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
               Active Folio Zone
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -153,8 +153,8 @@ const AlignDemo: React.FC = () => {
                     }}
                     className={`rounded-lg px-2.5 py-2 text-[11px] font-semibold transition-all cursor-pointer text-center ${
                       active
-                        ? 'bg-amber-700 text-white shadow-sm'
-                        : 'bg-white border border-[#e2d3c2] text-stone-700 hover:border-amber-500'
+                        ? 'bg-[#7565f5] text-white shadow-sm'
+                        : 'bg-white border border-neutral-200/90 text-neutral-700 hover:border-[#8b7df8]'
                     }`}
                   >
                     {z}
@@ -162,9 +162,9 @@ const AlignDemo: React.FC = () => {
                 );
               })}
             </div>
-            <div className="rounded-lg bg-white border border-[#e2d3c2] px-3 py-2 flex items-center justify-between text-[11px]">
-              <span className="text-stone-500">Baseline Status</span>
-              <span className={`font-mono-code font-bold ${locked ? 'text-amber-700' : 'text-amber-600'}`}>
+            <div className="rounded-lg bg-white border border-neutral-200/90 px-3 py-2 flex items-center justify-between text-[11px]">
+              <span className="text-neutral-500">Baseline Status</span>
+              <span className={`font-mono-code font-bold ${locked ? 'text-[#7565f5]' : 'text-[#7565f5]'}`}>
                 {locked ? `Locked (${zone})` : 'Shifted Input'}
               </span>
             </div>
@@ -184,7 +184,7 @@ const BorderDemo: React.FC = () => {
   return (
     <div className="h-full flex flex-col space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider">
+        <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
           Millimeter Margin Preview
         </span>
         <motion.button
@@ -196,17 +196,17 @@ const BorderDemo: React.FC = () => {
             setLeftMm(18);
             setRightMm(10);
           }}
-          className="rounded-lg bg-[#f5efe6] px-3 py-1 text-xs font-semibold text-amber-700 cursor-pointer"
+          className="rounded-lg bg-[#f4f3ff] px-3 py-1 text-xs font-semibold text-[#7565f5] cursor-pointer"
         >
           Spine Gutter Preset
         </motion.button>
       </div>
 
-      <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center rounded-2xl border border-[#e2d3c2] bg-[#faf6f0]/80 p-4 sm:p-5">
+      <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center rounded-2xl border border-neutral-200/90 bg-[#f4f4f7]/80 p-4 sm:p-5">
         <div className="sm:col-span-6 flex flex-col items-center space-y-2">
           <div className="relative h-54 w-40 rounded-lg bg-white border border-slate-300 dark:border-slate-600 overflow-hidden shadow">
-            <div className="absolute inset-0 px-6 py-5 flex flex-col justify-center font-serif text-[6.5px] leading-[1.35] text-stone-700 space-y-1.5">
-              <div className="text-center font-bold text-[7.5px] uppercase text-stone-900">
+            <div className="absolute inset-0 px-6 py-5 flex flex-col justify-center font-serif text-[6.5px] leading-[1.35] text-neutral-700 space-y-1.5">
+              <div className="text-center font-bold text-[7.5px] uppercase text-[#141416]">
                 Chapter II
               </div>
               <p>
@@ -219,25 +219,25 @@ const BorderDemo: React.FC = () => {
             <motion.div
               animate={{ height: topMm * 1.4 }}
               transition={SPRING_TACTILE}
-              className="absolute top-0 inset-x-0 bg-white border-b border-dashed border-amber-600"
+              className="absolute top-0 inset-x-0 bg-white border-b border-dashed border-[#7565f5]"
             />
             <motion.div
               animate={{ height: bottomMm * 1.4 }}
               transition={SPRING_TACTILE}
-              className="absolute bottom-0 inset-x-0 bg-white border-t border-dashed border-amber-600"
+              className="absolute bottom-0 inset-x-0 bg-white border-t border-dashed border-[#7565f5]"
             />
             <motion.div
               animate={{ width: leftMm * 1.4 }}
               transition={SPRING_TACTILE}
-              className="absolute inset-y-0 left-0 bg-white border-r border-dashed border-amber-600"
+              className="absolute inset-y-0 left-0 bg-white border-r border-dashed border-[#7565f5]"
             />
             <motion.div
               animate={{ width: rightMm * 1.4 }}
               transition={SPRING_TACTILE}
-              className="absolute inset-y-0 right-0 bg-white border-l border-dashed border-amber-600"
+              className="absolute inset-y-0 right-0 bg-white border-l border-dashed border-[#7565f5]"
             />
           </div>
-          <span className="font-mono-code text-[11px] font-semibold text-amber-700 dark:text-amber-700">
+          <span className="font-mono-code text-[11px] font-semibold text-[#7565f5] dark:text-[#7565f5]">
             book_border.pdf
           </span>
         </div>
@@ -251,8 +251,8 @@ const BorderDemo: React.FC = () => {
           ].map((ctrl) => (
             <div key={ctrl.label} className="space-y-1">
               <div className="flex justify-between text-xs">
-                <span className="font-medium text-stone-700 dark:text-slate-200">{ctrl.label}</span>
-                <span className="font-mono-code font-bold text-amber-700 dark:text-amber-700">
+                <span className="font-medium text-neutral-700 dark:text-slate-200">{ctrl.label}</span>
+                <span className="font-mono-code font-bold text-[#7565f5] dark:text-[#7565f5]">
                   {ctrl.val} mm
                 </span>
               </div>
@@ -262,7 +262,7 @@ const BorderDemo: React.FC = () => {
                 max={24}
                 value={ctrl.val}
                 onChange={(e) => ctrl.set(Number(e.target.value))}
-                className="w-full accent-amber-700 h-1.5 cursor-pointer"
+                className="w-full accent-[#7565f5] h-1.5 cursor-pointer"
               />
             </div>
           ))}
@@ -288,17 +288,17 @@ const ConvertDemo: React.FC = () => {
   return (
     <div className="h-full flex flex-col space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider">
+        <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
           Target DPI &amp; Color Mode
         </span>
-        <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-[#e2d3c2]">
+        <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-neutral-200/90">
           {([300, 600, 1200] as const).map((val) => (
             <button
               key={val}
               type="button"
               onClick={() => setDpi(val)}
               className={`rounded-lg px-2.5 py-1 font-mono-code text-xs font-semibold cursor-pointer transition-colors ${
-                dpi === val ? 'bg-amber-700 text-white' : 'text-stone-500'
+                dpi === val ? 'bg-[#7565f5] text-white' : 'text-neutral-500'
               }`}
             >
               {val} DPI
@@ -307,7 +307,7 @@ const ConvertDemo: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col justify-between rounded-2xl border border-[#e2d3c2] bg-[#faf6f0]/80 p-4 sm:p-5 space-y-4">
+      <div className="flex-1 flex flex-col justify-between rounded-2xl border border-neutral-200/90 bg-[#f4f4f7]/80 p-4 sm:p-5 space-y-4">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {(['BITMAP', 'GRAY', 'RGB', 'CMYK'] as const).map((m) => (
             <motion.button
@@ -317,8 +317,8 @@ const ConvertDemo: React.FC = () => {
               onClick={() => setMode(m)}
               className={`rounded-xl border p-3 text-left text-xs transition-all cursor-pointer ${
                 mode === m
-                  ? 'border-amber-700 bg-amber-700 text-white font-bold shadow-md shadow-amber-900/20'
-                  : 'border-[#e2d3c2] dark:border-slate-700 bg-white dark:bg-[#0e1424] text-stone-700 dark:text-slate-200'
+                  ? 'border-[#7565f5] bg-[#7565f5] text-white font-bold shadow-md shadow-[#7565f5]/20'
+                  : 'border-neutral-200/90 dark:border-slate-700 bg-white dark:bg-[#0e1424] text-neutral-700 dark:text-slate-200'
               }`}
             >
               <div>{m === 'BITMAP' ? '1-Bit B&W' : m}</div>
@@ -329,9 +329,9 @@ const ConvertDemo: React.FC = () => {
 
         {/* Animated Print Sharpness Gauge */}
         <div className="space-y-1.5">
-          <div className="flex justify-between text-[11px] font-semibold text-stone-500 dark:text-slate-400">
+          <div className="flex justify-between text-[11px] font-semibold text-neutral-500 dark:text-slate-400">
             <span>Print Edge Sharpness</span>
-            <span className="font-mono-code text-amber-700 dark:text-amber-700">
+            <span className="font-mono-code text-[#7565f5] dark:text-[#7565f5]">
               {dpi} DPI ({sharpnessPct}%)
             </span>
           </div>
@@ -339,21 +339,21 @@ const ConvertDemo: React.FC = () => {
             <motion.div
               animate={{ width: `${sharpnessPct}%` }}
               transition={SPRING_TACTILE}
-              className="h-full rounded-full bg-gradient-to-r from-amber-600 to-orange-600"
+              className="h-full rounded-full bg-gradient-to-r from-[#6c7df7] to-[#8f6bf8]"
             />
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#e2d3c2] dark:border-slate-700 bg-white dark:bg-[#0e1424] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="rounded-xl border border-neutral-200/90 dark:border-slate-700 bg-white dark:bg-[#0e1424] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span className="text-[10px] font-bold uppercase text-amber-700 dark:text-amber-700">
+            <span className="text-[10px] font-bold uppercase text-[#7565f5] dark:text-[#7565f5]">
               Output Format
             </span>
-            <p className="text-sm font-semibold text-stone-900 dark:text-white mt-0.5">
+            <p className="text-sm font-semibold text-[#141416] dark:text-white mt-0.5">
               {modeDesc}
             </p>
           </div>
-          <span className="rounded-lg bg-[#f5efe6] dark:bg-emerald-950/70 px-3 py-1 font-mono-code text-xs font-semibold text-amber-800 dark:text-amber-700 shrink-0">
+          <span className="rounded-lg bg-[#f4f3ff] dark:bg-emerald-950/70 px-3 py-1 font-mono-code text-xs font-semibold text-[#6b5ce7] dark:text-[#7565f5] shrink-0">
             book_{dpi}DPI.pdf
           </span>
         </div>
@@ -378,10 +378,10 @@ const CropDemo: React.FC = () => {
   return (
     <div className="h-full flex flex-col space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider">
+        <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
           Edge Line &amp; Dust Cleanup
         </span>
-        <div className="flex flex-wrap items-center rounded-xl bg-slate-100 p-1 border border-[#e2d3c2] gap-1 w-full sm:w-auto justify-center">
+        <div className="flex flex-wrap items-center rounded-xl bg-slate-100 p-1 border border-neutral-200/90 gap-1 w-full sm:w-auto justify-center">
           {[
             { id: 'raw', label: '1. Raw Scan' },
             { id: 'edges', label: '2. Clean Edges' },
@@ -392,7 +392,7 @@ const CropDemo: React.FC = () => {
               type="button"
               onClick={() => selectStage(btn.id as 'raw' | 'edges' | 'cropped')}
               className={`flex-1 sm:flex-none rounded-lg px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
-                stage === btn.id ? 'bg-amber-700 text-white' : 'text-stone-500'
+                stage === btn.id ? 'bg-[#7565f5] text-white' : 'text-neutral-500'
               }`}
             >
               {btn.label}
@@ -401,7 +401,7 @@ const CropDemo: React.FC = () => {
         </div>
       </div>
 
-      <div className="relative flex-1 rounded-2xl border border-[#e2d3c2] bg-[#faf6f0]/80 p-4 sm:p-5 flex flex-col items-center justify-between gap-4 overflow-hidden">
+      <div className="relative flex-1 rounded-2xl border border-neutral-200/90 bg-[#f4f4f7]/80 p-4 sm:p-5 flex flex-col items-center justify-between gap-4 overflow-hidden">
         <div className="flex-1 w-full flex items-center justify-center py-1">
           <motion.div
             initial={{ width: 204, height: 228 }}
@@ -415,7 +415,7 @@ const CropDemo: React.FC = () => {
               initial={{ left: '0%', opacity: sweepKey > 0 ? 0.95 : 0 }}
               animate={{ left: '100%', opacity: 0 }}
               transition={{ duration: 0.65, ease: 'easeInOut' }}
-              className="pointer-events-none absolute inset-y-0 w-[2px] bg-[#f5efe6]0 shadow-[0_0_12px_#b45309] z-20"
+              className="pointer-events-none absolute inset-y-0 w-[2px] bg-[#f4f3ff]0 shadow-[0_0_12px_#7565f5] z-20"
             />
 
             <AnimatePresence>
@@ -447,8 +447,8 @@ const CropDemo: React.FC = () => {
               )}
             </AnimatePresence>
 
-            <div className="border-2 border-dashed border-amber-600/60 rounded-lg p-3.5 space-y-2 font-serif text-[8.5px] leading-[1.42] text-stone-700">
-              <div className="text-center font-bold text-[9.5px] uppercase text-stone-900">
+            <div className="border-2 border-dashed border-[#7565f5]/60 rounded-lg p-3.5 space-y-2 font-serif text-[8.5px] leading-[1.42] text-neutral-700">
+              <div className="text-center font-bold text-[9.5px] uppercase text-[#141416]">
                 Chapter III
               </div>
               <p>
@@ -459,11 +459,11 @@ const CropDemo: React.FC = () => {
           </motion.div>
         </div>
 
-        <div className="w-full flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white border border-[#e2d3c2] px-3.5 py-2 text-xs">
-          <span className="text-stone-500 font-medium">
+        <div className="w-full flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white border border-neutral-200/90 px-3.5 py-2 text-xs">
+          <span className="text-neutral-500 font-medium">
             {isCropped ? '4-Side Edges & Dust Removed' : showEdges ? 'Dark Scanner Lines Detected' : 'Edge Lines Removed, Clearing Dust'}
           </span>
-          <span className="rounded-lg bg-amber-700 px-3 py-1 font-mono-code text-[11px] font-semibold text-white">
+          <span className="rounded-lg bg-[#7565f5] px-3 py-1 font-mono-code text-[11px] font-semibold text-white">
             {isCropped ? 'book_cropped.pdf' : 'Cleaning Scan Artifacts'}
           </span>
         </div>
@@ -479,15 +479,15 @@ const ResizeDemo: React.FC = () => {
   return (
     <div className="h-full flex flex-col space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider">
+        <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
           Select Dimensions Template
         </span>
-        <span className="rounded-lg bg-[#f5efe6] px-2.5 py-1 font-mono-code text-xs font-semibold text-amber-700">
+        <span className="rounded-lg bg-[#f4f3ff] px-2.5 py-1 font-mono-code text-xs font-semibold text-[#7565f5]">
           book_{activeTpl.widthMm}x{activeTpl.heightMm}.pdf
         </span>
       </div>
 
-      <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center rounded-2xl border border-[#e2d3c2] bg-[#faf6f0]/80 p-4 sm:p-5">
+      <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center rounded-2xl border border-neutral-200/90 bg-[#f4f4f7]/80 p-4 sm:p-5">
         <div className="sm:col-span-6 grid grid-cols-2 gap-2.5">
           {BOOK_TEMPLATES.map((tpl) => {
             const active = tpl.id === selectedId;
@@ -499,8 +499,8 @@ const ResizeDemo: React.FC = () => {
                 onClick={() => setSelectedId(tpl.id)}
                 className={`relative rounded-xl p-3 text-center transition-all cursor-pointer ${
                   active
-                    ? 'border-2 border-amber-700 bg-[#f5efe6]/70 dark:bg-emerald-950/60 shadow-sm'
-                    : 'border border-[#e2d3c2] dark:border-slate-700 bg-white dark:bg-[#0e1424] hover:border-amber-500'
+                    ? 'border-2 border-[#7565f5] bg-[#f4f3ff]/80 dark:bg-emerald-950/60 shadow-sm'
+                    : 'border border-neutral-200/90 dark:border-slate-700 bg-white dark:bg-[#0e1424] hover:border-[#8b7df8]'
                 }`}
               >
                 {active && (
@@ -508,15 +508,15 @@ const ResizeDemo: React.FC = () => {
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={SPRING_TACTILE}
-                    className="absolute top-1.5 right-1.5 w-4 h-4 bg-amber-700 text-white rounded-full flex items-center justify-center text-[10px] font-bold"
+                    className="absolute top-1.5 right-1.5 w-4 h-4 bg-[#7565f5] text-white rounded-full flex items-center justify-center text-[10px] font-bold"
                   >
                     <Check className="h-2.5 w-2.5" />
                   </motion.span>
                 )}
-                <div className="text-xs font-bold text-stone-900 dark:text-white">
+                <div className="text-xs font-bold text-[#141416] dark:text-white">
                   {tpl.aspectLabel}
                 </div>
-                <div className="text-[10px] text-stone-500 dark:text-slate-400 mt-0.5">
+                <div className="text-[10px] text-neutral-500 dark:text-slate-400 mt-0.5">
                   {tpl.name}
                 </div>
               </motion.button>
@@ -530,21 +530,21 @@ const ResizeDemo: React.FC = () => {
             initial={{ width: 107, height: 151 }}
             animate={{ width: activeTpl.widthMm * 0.72, height: activeTpl.heightMm * 0.72 }}
             transition={SPRING_TACTILE}
-            className="shrink-0 relative rounded-lg bg-white border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center p-2.5"
+            className="shrink-0 relative rounded-lg bg-white border-2 border-[#7565f5] shadow-lg flex flex-col items-center justify-center p-2.5"
           >
-            <div className="w-[82%] flex-1 border border-dashed border-amber-500 p-2 flex flex-col justify-center space-y-1 font-serif text-[6.5px] leading-[1.3] text-stone-700 overflow-hidden">
-              <div className="text-center font-bold text-[7.5px] uppercase text-stone-900">
+            <div className="w-[82%] flex-1 border border-dashed border-[#8b7df8] p-2 flex flex-col justify-center space-y-1 font-serif text-[6.5px] leading-[1.3] text-neutral-700 overflow-hidden">
+              <div className="text-center font-bold text-[7.5px] uppercase text-[#141416]">
                 Book Trim
               </div>
               <p>
                 Pages sit centered inside exact publishing trim dimensions with zero distortion.
               </p>
             </div>
-            <span className="mt-1 font-mono-code text-[9px] font-bold text-amber-700 leading-none">
+            <span className="mt-1 font-mono-code text-[9px] font-bold text-[#7565f5] leading-none">
               {activeTpl.code}
             </span>
           </motion.div>
-          <p className="mt-2.5 text-xs text-stone-500 dark:text-slate-400 text-center">
+          <p className="mt-2.5 text-xs text-neutral-500 dark:text-slate-400 text-center">
             {activeTpl.useCase}
           </p>
         </div>
@@ -578,17 +578,17 @@ export const InteractiveStudioSection: React.FC<InteractiveStudioSectionProps> =
   return (
     <section
       id="studio"
-      className="py-12 sm:py-18 lg:py-20 bg-white border-y border-[#e2d3c2]"
+      className="py-12 sm:py-18 lg:py-20 bg-white border-y border-neutral-200/90"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8 space-y-7 sm:space-y-9">
         <Reveal className="max-w-2xl mx-auto text-center space-y-2">
-          <span className="inline-block rounded-full bg-[#f5efe6] px-3.5 py-1 text-xs font-bold text-amber-700 uppercase tracking-wider">
+          <span className="inline-block rounded-full bg-[#f4f3ff] px-3.5 py-1 text-xs font-bold text-[#7565f5] uppercase tracking-wider">
             Interactive Studio
           </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#141416] tracking-tight">
             Test Every Tool &amp; Output Live
           </h2>
-          <p className="text-sm sm:text-base text-stone-600">
+          <p className="text-sm sm:text-base text-neutral-600">
             Select any tool tab below or run Auto-Tour to preview every output live.
           </p>
         </Reveal>
@@ -607,14 +607,14 @@ export const InteractiveStudioSection: React.FC<InteractiveStudioSectionProps> =
                 className={`relative rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                   selected
                     ? 'text-white'
-                    : 'text-stone-600 hover:bg-slate-100'
+                    : 'text-neutral-600 hover:bg-slate-100'
                 }`}
               >
                 {selected && (
                   <motion.span
                     layoutId="pod-tool-pill"
                     transition={SPRING_TACTILE}
-                    className="absolute inset-0 rounded-xl bg-amber-700 shadow-md shadow-amber-900/25"
+                    className="absolute inset-0 rounded-xl bg-[#7565f5] shadow-md shadow-[#7565f5]/25"
                   />
                 )}
                 <span className="relative z-10">{tool.shortTitle}</span>
@@ -627,8 +627,8 @@ export const InteractiveStudioSection: React.FC<InteractiveStudioSectionProps> =
             onClick={() => setAutoTour((v) => !v)}
             className={`inline-flex items-center space-x-1.5 rounded-xl border px-3 sm:px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
               autoTour
-                ? 'border-amber-600 bg-[#f5efe6] text-amber-800'
-                : 'border-[#e2d3c2] bg-[#faf6f0] text-stone-600 hover:border-amber-500'
+                ? 'border-[#7565f5] bg-[#f4f3ff] text-[#6b5ce7]'
+                : 'border-neutral-200/90 bg-[#f4f4f7] text-neutral-600 hover:border-[#8b7df8]'
             }`}
           >
             {autoTour ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -637,7 +637,7 @@ export const InteractiveStudioSection: React.FC<InteractiveStudioSectionProps> =
         </div>
 
         {/* Main Tool Workbench (Tight Equal-Height Fit) */}
-        <div className="bg-white/90 backdrop-blur-md rounded-2xl border border-[#e2d3c2] shadow-sm p-4 sm:p-7">
+        <div className="bg-white/90 backdrop-blur-md rounded-2xl border border-neutral-200/90 shadow-sm p-4 sm:p-7">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTool.id}
@@ -649,46 +649,46 @@ export const InteractiveStudioSection: React.FC<InteractiveStudioSectionProps> =
             >
               <div className="lg:col-span-5 space-y-4">
                 <div className="space-y-1.5">
-                  <span className="inline-block rounded-lg bg-[#f5efe6] px-2.5 py-1 text-[11px] font-bold text-amber-700">
+                  <span className="inline-block rounded-lg bg-[#f4f3ff] px-2.5 py-1 text-[11px] font-bold text-[#7565f5]">
                     {activeTool.badge}
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#141416]">
                     {activeTool.title}
                   </h3>
-                  <p className="text-sm text-stone-600 leading-relaxed">
+                  <p className="text-sm text-neutral-600 leading-relaxed">
                     {activeTool.description}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#e2d3c2] bg-[#faf6f0]/70 p-3.5 space-y-1.5">
+                <div className="rounded-xl border border-neutral-200/90 bg-[#f4f4f7]/70 p-3.5 space-y-1.5">
                   <div className="flex items-center space-x-2">
-                    <span className="w-5 h-5 rounded-full bg-[#ebdfd0] text-amber-800 text-[11px] font-bold flex items-center justify-center">
+                    <span className="w-5 h-5 rounded-full bg-[#eae7ff] text-[#6b5ce7] text-[11px] font-bold flex items-center justify-center">
                       1
                     </span>
-                    <span className="text-xs font-bold text-stone-800 uppercase tracking-wider">
+                    <span className="text-xs font-bold text-[#1c1c20] uppercase tracking-wider">
                       Input PDF
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-stone-600 pl-7">
+                  <p className="text-xs sm:text-sm text-neutral-600 pl-7">
                     {activeTool.inputSummary}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#d8cab9] bg-[#f5efe6]/80 p-3.5 space-y-1.5">
+                <div className="rounded-xl border border-neutral-200 bg-[#f4f3ff] p-3.5 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center space-x-2">
-                      <span className="w-5 h-5 rounded-full bg-amber-700 text-white text-[11px] font-bold flex items-center justify-center">
+                      <span className="w-5 h-5 rounded-full bg-[#7565f5] text-white text-[11px] font-bold flex items-center justify-center">
                         2
                       </span>
-                      <span className="text-xs font-bold text-stone-900 uppercase tracking-wider">
+                      <span className="text-xs font-bold text-[#141416] uppercase tracking-wider">
                         Saved Output
                       </span>
                     </div>
-                    <span className="font-mono-code text-xs font-bold text-amber-700">
+                    <span className="font-mono-code text-xs font-bold text-[#7565f5]">
                       {activeTool.outputFile}
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-stone-700 pl-7">
+                  <p className="text-xs sm:text-sm text-neutral-700 pl-7">
                     {activeTool.outputSummary}
                   </p>
                 </div>
@@ -697,7 +697,7 @@ export const InteractiveStudioSection: React.FC<InteractiveStudioSectionProps> =
                   {activeTool.highlights.map((pt) => (
                     <li
                       key={pt}
-                      className="flex items-center space-x-2 text-xs sm:text-sm text-stone-600"
+                      className="flex items-center space-x-2 text-xs sm:text-sm text-neutral-600"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
                       <span>{pt}</span>
