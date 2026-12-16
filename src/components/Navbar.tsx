@@ -9,7 +9,7 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: '5 Tools', href: '#tools' },
+  { label: 'Modules', href: '#tools' },
   { label: 'Output Studio', href: '#studio' },
   { label: 'Processing', href: '#processing' },
   { label: 'Book Trims', href: '#trims' },

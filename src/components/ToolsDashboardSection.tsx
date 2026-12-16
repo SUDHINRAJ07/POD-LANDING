@@ -33,7 +33,7 @@ export const ToolsDashboardSection: React.FC<ToolsDashboardSectionProps> = ({
         {/* Clean Centered Section Header (Warm Cream Parchment Theme) */}
         <Reveal className="max-w-2xl mx-auto text-center space-y-2.5">
           <span className="inline-block rounded-full bg-white border border-neutral-200 px-3.5 py-1 text-xs font-bold text-[#6b5ce7] uppercase tracking-wider">
-            5 Built-In Tools
+            Core Modules
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-[#141416] tracking-tight">
             POD PDF Editor Suite
