@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --pod-indigo-banner: #473dd3;
+    --pod-indigo-600: #4f46e5;
+    --pod-violet-accent: #5b46f6;
+    --pod-obsidian: #080c16;
+    --pod-obsidian-card: #0e1424;
+    --pod-obsidian-input: #131b2e;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-size: 16px;
+    font-family: var(--font-sans);
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, pre, .font-mono-code {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Signature POD Text Suite Hero Banner Gradient */
+.pod-hero-gradient {
+  background: radial-gradient(circle at 12% 88%, rgba(91, 70, 246, 0.35), transparent 45%),
+    radial-gradient(circle at 88% 20%, rgba(71, 61, 211, 0.45), transparent 48%),
+    linear-gradient(135deg, #080c16 0%, #0e1424 45%, #231f6e 80%, #473dd3 100%);
+}
+
+/* Subtle studio grid dots echoing POD Text Suite lock-screen canvas */
+.pod-studio-dots {
+  background-image: radial-gradient(rgba(140, 160, 255, 0.14) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Button shimmer sweep for primary CTAs */
+@keyframes pod-shimmer {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: pod-shimmer 0.8s ease forwards;
+}
+
+/* Smooth Custom Scrollbars matching POD Text Suite */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}

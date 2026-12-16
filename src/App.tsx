@@ -1,0 +1,47 @@
+import React, { useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { type ToolId } from './data/suiteData';
+import { ScrollProgressBar, ScrollUpButton } from './components/MotionPrimitives';
+import { Navbar } from './components/Navbar';
+import { HeroSection } from './components/HeroSection';
+import { WorkflowMarquee } from './components/WorkflowMarquee';
+import { ToolsDashboardSection } from './components/ToolsDashboardSection';
+import { InteractiveStudioSection } from './components/InteractiveStudioSection';
+import { ProcessingAndTrimsSection } from './components/ProcessingAndTrimsSection';
+import { FooterAndModalSection } from './components/FooterAndModalSection';
+
+export const App: React.FC = () => {
+  const [activeTool, setActiveTool] = useState<ToolId>('align');
+  const [modalOpen, setModalOpen] = useState(false);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-slate-50 text-slate-800 transition-colors duration-300">
+        <ScrollProgressBar />
+
+        <Navbar onOpenModal={() => setModalOpen(true)} />
+
+        <main>
+          <HeroSection />
+          <WorkflowMarquee />
+          <ToolsDashboardSection onSelectTool={setActiveTool} />
+          <InteractiveStudioSection
+            activeId={activeTool}
+            onSelectTool={setActiveTool}
+          />
+          <ProcessingAndTrimsSection />
+        </main>
+
+        <FooterAndModalSection
+          modalOpen={modalOpen}
+          onOpenModal={() => setModalOpen(true)}
+          onCloseModal={() => setModalOpen(false)}
+        />
+
+        <ScrollUpButton />
+      </div>
+    </MotionConfig>
+  );
+};
+
+export default App;
