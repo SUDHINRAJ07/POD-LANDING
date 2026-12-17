@@ -432,13 +432,6 @@ export const HeroSection: React.FC = () => {
   const activeTool = SUITE_TOOLS[activeIndex] ?? SUITE_TOOLS[0];
   const compMeta = TOOL_COMPARISON_META[activeTool.id];
 
-  const handleSelectTool = (idx: number) => {
-    setAutoCycle(true);
-    setManualReveal(null);
-    setRevealPercent(0);
-    setActiveIndex(idx);
-  };
-
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!stageRef.current) return;
     const rect = stageRef.current.getBoundingClientRect();
@@ -456,13 +449,13 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="top"
-      className="relative pod-hero-gradient text-[#141416] pt-4 pb-8 sm:py-16 lg:py-20 border-b border-neutral-200/80 overflow-hidden"
+      className="relative pod-hero-gradient text-[#141416] pt-4 pb-8 sm:py-14 lg:py-16 border-b border-neutral-200/80 overflow-hidden"
     >
       <div className="pointer-events-none absolute inset-0 pod-studio-dots" aria-hidden="true" />
       <PrepressWaveCanvas />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-center">
           {/* LEFT COPY COLUMN (Desktop Left, Mobile Second below Proof Image) */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -475,12 +468,12 @@ export const HeroSection: React.FC = () => {
               initial={{ opacity: 0.45, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, ease: EASE_POD }}
-              className="text-xs sm:text-sm font-bold italic tracking-[0.12em] uppercase text-[#6b5ce7]"
+              className="text-sm sm:text-base font-bold italic tracking-[0.12em] uppercase text-[#6b5ce7]"
             >
               0{activeIndex + 1} &bull; {activeTool.title}
             </motion.p>
 
-            <h1 className="text-[28px] sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-[#141416]">
+            <h1 className="text-[32px] sm:text-[52px] lg:text-[60px] font-extrabold tracking-tight leading-[1.06] text-[#141416]">
               <span className="block">Fix Rejected Books.</span>
               <motion.span
                 key={`headline-${activeTool.id}`}
@@ -498,12 +491,12 @@ export const HeroSection: React.FC = () => {
               initial={{ opacity: 0.45, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.32, ease: EASE_POD }}
-              className="space-y-1 max-w-xl"
+              className="space-y-2 max-w-xl"
             >
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed">
                 {activeTool.description}
               </p>
-              <p className="text-sm sm:text-base leading-relaxed">
+              <p className="text-base sm:text-lg leading-relaxed">
                 <span
                   className={`transition-colors duration-300 ${
                     !isAfterStage ? 'text-amber-700 font-semibold' : 'text-neutral-400'
@@ -522,26 +515,14 @@ export const HeroSection: React.FC = () => {
               </p>
             </motion.div>
 
-            {/* Clean Ad Value Callouts */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-0.5 text-xs sm:text-sm font-semibold text-[#141416]">
-              <span className="inline-flex items-center space-x-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#a855f7]" />
-                <span>600 DPI Print-Sharp</span>
-              </span>
-              <span className="inline-flex items-center space-x-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                <span>100% Offline Studio</span>
-              </span>
-            </div>
-
             {/* Primary & Secondary Action Buttons */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-4 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
               <motion.a
                 href="#studio"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 transition={SPRING_TACTILE}
-                className="btn-shimmer group inline-flex items-center justify-center space-x-2 rounded-lg bg-gradient-to-r from-[#141416] to-[#28282d] hover:from-[#222226] hover:to-[#323238] px-6 py-3 sm:py-3.5 text-sm font-bold text-white shadow-lg shadow-black/20 w-full sm:w-auto"
+                className="btn-shimmer group inline-flex items-center justify-center space-x-2 rounded-lg bg-gradient-to-r from-[#141416] to-[#28282d] hover:from-[#222226] hover:to-[#323238] px-7 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white shadow-lg shadow-black/20 w-full sm:w-auto"
               >
                 <span>Explore Tools</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -552,44 +533,10 @@ export const HeroSection: React.FC = () => {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 transition={SPRING_TACTILE}
-                className="inline-flex items-center justify-center rounded-lg border border-neutral-200 bg-white/75 hover:bg-white hover:border-[#7565f5]/60 backdrop-blur-md px-6 py-3 sm:py-3.5 text-sm font-semibold text-[#1c1c20] transition-colors w-full sm:w-auto shadow-sm"
+                className="inline-flex items-center justify-center rounded-lg border border-neutral-200 bg-white/75 hover:bg-white hover:border-[#7565f5]/60 backdrop-blur-md px-7 py-3.5 sm:py-4 text-sm sm:text-base font-semibold text-[#1c1c20] transition-colors w-full sm:w-auto shadow-sm"
               >
                 <span>How It Runs</span>
               </motion.a>
-            </div>
-
-            {/* Minimal Hairline Progress Stepper Synced to Sweep Completion */}
-            <div className="pt-1 sm:pt-2 max-w-md">
-              <div className="grid grid-cols-5 gap-1.5 sm:gap-2.5">
-                {SUITE_TOOLS.map((tool, idx) => {
-                  const active = idx === activeIndex;
-                  return (
-                    <button
-                      key={tool.id}
-                      type="button"
-                      onClick={() => handleSelectTool(idx)}
-                      aria-label={`Preview ${tool.title}`}
-                      className="group text-left cursor-pointer py-1"
-                    >
-                      <span
-                        className={`block text-[9.5px] sm:text-[10px] font-mono-code font-semibold mb-1.5 transition-colors ${
-                          active ? 'text-[#6b5ce7]' : 'text-neutral-400 group-hover:text-neutral-700'
-                        }`}
-                      >
-                        {tool.shortTitle.split(' ')[0]}
-                      </span>
-                      <span className="relative block h-[3px] w-full rounded-full bg-[#e6e4f2] overflow-hidden">
-                        {active ? (
-                          <span
-                            className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#6c7df7] via-[#7565f5] to-[#a855f7]"
-                            style={{ width: `${Math.max(8, revealPercent)}%` }}
-                          />
-                        ) : null}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
             </div>
           </motion.div>
 

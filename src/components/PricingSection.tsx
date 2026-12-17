@@ -36,8 +36,8 @@ const PRICING_TIERS: PricingTier[] = [
     id: 'pro',
     badge: 'Professional',
     badgeClass: 'bg-[#7565f5] text-white',
-    monthlyPrice: '20',
-    annualPrice: '15',
+    monthlyPrice: '10',
+    annualPrice: '100',
     subtitle: 'Full 600 DPI speed for book creators.',
     features: [
       'All 5 modules unlocked (Unlimited)',
@@ -60,7 +60,7 @@ const PRICING_TIERS: PricingTier[] = [
       'Multi-PC offline Windows installers',
       'Custom book trims & margin presets',
       'Dedicated team setup & rollout',
-      'Priority updates & engineering support',
+      'Priority updates & team support',
     ],
     ctaLabel: 'Contact Us',
   },
@@ -89,7 +89,7 @@ export const PricingSection: React.FC = () => {
           >
             {[
               { label: 'Monthly', isAnnual: false, badge: null },
-              { label: 'Annual', isAnnual: true, badge: 'Save 25%' },
+              { label: 'Annual', isAnnual: true, badge: '2 Months Free' },
             ].map((option) => {
               const selected = annual === option.isAnnual;
               return (
@@ -135,16 +135,14 @@ export const PricingSection: React.FC = () => {
             const displayedPrice = annual ? tier.annualPrice : tier.monthlyPrice;
 
             return (
-              <Reveal key={tier.id} delay={idx * 0.06} className="flex">
-                <motion.div
-                  whileHover={{ y: -4 }}
-                  transition={SPRING_TACTILE}
-                  className={`relative overflow-hidden w-full rounded-2xl bg-white p-6 sm:p-7 flex flex-col justify-between transition-all ${
+              <Reveal key={tier.id} delay={idx * 0.06} y={14} className="flex h-full">
+                <div
+                  className={`relative overflow-hidden w-full h-full rounded-2xl bg-white p-6 sm:p-7 flex flex-col justify-between transition-[border-color,box-shadow] duration-200 ${
                     active
                       ? 'border-2 border-[#7565f5] shadow-[0_20px_50px_-15px_rgba(117,101,245,0.28)]'
                       : tier.featured
-                      ? 'border border-[#7565f5]/35 shadow-[0_18px_45px_-18px_rgba(117,101,245,0.22)]'
-                      : 'border border-neutral-200/90 shadow-sm'
+                      ? 'border border-[#7565f5]/40 shadow-[0_18px_45px_-18px_rgba(117,101,245,0.22)] hover:border-[#7565f5]/70'
+                      : 'border border-neutral-200/90 shadow-sm hover:border-neutral-300 hover:shadow-md'
                   }`}
                 >
                   {(tier.featured || active) && (
@@ -163,30 +161,36 @@ export const PricingSection: React.FC = () => {
                       </span>
                     </div>
 
-                    {/* Price Row */}
+                    {/* Price Row (Locked equal height across all 3 cards) */}
                     <div className="mt-5 text-center">
-                      {tier.isCustom ? (
-                        <div className="text-3xl sm:text-4xl font-extrabold text-[#141416] tracking-tight leading-none py-0.5">
-                          Custom
-                        </div>
-                      ) : (
-                        <motion.div
-                          key={`${tier.id}-${annual ? 'yr' : 'mo'}`}
-                          initial={{ opacity: 0.45, y: 4 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.22, ease: EASE_POD }}
-                          className="inline-flex items-baseline justify-center gap-1"
-                        >
-                          <span className="text-base font-medium text-neutral-500">$</span>
-                          <span className="text-4xl sm:text-[42px] font-extrabold tabular-nums text-[#141416] tracking-tight leading-none">
-                            {displayedPrice}
-                          </span>
-                          <span className="text-sm font-medium text-neutral-500">/mo.</span>
-                        </motion.div>
-                      )}
+                      <div className="min-h-[46px] flex items-center justify-center">
+                        {tier.isCustom ? (
+                          <div className="text-3xl sm:text-4xl font-extrabold text-[#141416] tracking-tight leading-none">
+                            Custom
+                          </div>
+                        ) : (
+                          <motion.div
+                            key={`${tier.id}-${annual ? 'yr' : 'mo'}`}
+                            initial={{ opacity: 0.45, y: 4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.22, ease: EASE_POD }}
+                            className="inline-flex items-baseline justify-center gap-1"
+                          >
+                            <span className="text-base font-medium text-neutral-500">$</span>
+                            <span className="text-4xl sm:text-[42px] font-extrabold tabular-nums text-[#141416] tracking-tight leading-none">
+                              {displayedPrice}
+                            </span>
+                            <span className="text-sm font-medium text-neutral-500">
+                              {annual ? '/yr.' : '/mo.'}
+                            </span>
+                          </motion.div>
+                        )}
+                      </div>
 
-                      <p className="mt-3 text-xs sm:text-sm text-neutral-500 leading-relaxed">
-                        {tier.subtitle}
+                      <p className="mt-3 text-xs sm:text-sm text-neutral-500 leading-relaxed min-h-[22px]">
+                        {annual && tier.id === 'pro'
+                          ? 'Billed yearly • 2 months free'
+                          : tier.subtitle}
                       </p>
                     </div>
 
@@ -219,7 +223,7 @@ export const PricingSection: React.FC = () => {
                       {active ? 'Selected' : tier.ctaLabel}
                     </motion.button>
                   </div>
-                </motion.div>
+                </div>
               </Reveal>
             );
           })}
