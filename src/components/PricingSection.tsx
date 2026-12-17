@@ -2,15 +2,13 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, CheckCircle2 } from 'lucide-react';
 import { EASE_POD, Reveal, SPRING_TACTILE } from './MotionPrimitives';
+import {
+  PricingEnquiryModal,
+  type PricingTierInfo,
+  type SubmittedReceipt,
+} from './PricingEnquiryModal';
 
-interface PricingTier {
-  id: 'trial' | 'pro' | 'enterprise';
-  badge: string;
-  badgeClass: string;
-  monthlyPrice: string;
-  annualPrice: string;
-  isCustom?: boolean;
-  subtitle: string;
+interface PricingTier extends PricingTierInfo {
   features: string[];
   ctaLabel: string;
   featured?: boolean;
@@ -69,6 +67,8 @@ const PRICING_TIERS: PricingTier[] = [
 export const PricingSection: React.FC = () => {
   const [annual, setAnnual] = useState(true);
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+  const [modalTier, setModalTier] = useState<PricingTier | null>(null);
+  const [submittedReceipt, setSubmittedReceipt] = useState<SubmittedReceipt | null>(null);
 
   return (
     <section
@@ -213,14 +213,18 @@ export const PricingSection: React.FC = () => {
                     <motion.button
                       type="button"
                       whileTap={{ scale: 0.98 }}
-                      onClick={() => setSelectedPlan(tier.id)}
+                      onClick={() => setModalTier(tier)}
                       className={`btn-shimmer w-full rounded-lg py-2.5 px-4 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                         active
                           ? 'bg-[#7565f5] hover:bg-[#6b5ce7] text-white shadow-md shadow-[#7565f5]/25'
                           : 'bg-[#141416] hover:bg-[#2a2a30] text-white shadow-sm'
                       }`}
                     >
-                      {active ? 'Selected' : tier.ctaLabel}
+                      {active
+                        ? tier.id === 'enterprise'
+                          ? 'Enquiry Sent'
+                          : 'Selected'
+                        : tier.ctaLabel}
                     </motion.button>
                   </div>
                 </div>
@@ -229,27 +233,33 @@ export const PricingSection: React.FC = () => {
           })}
         </div>
 
-        {/* Clean Selection Feedback */}
-        {selectedPlan && (
+        {/* Clean Selection / Submission Feedback */}
+        {submittedReceipt && (
           <motion.div
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, ease: EASE_POD }}
-            className="mx-auto max-w-md rounded-xl bg-white border border-[#dcd7fe] px-4 py-2.5 flex items-center justify-center space-x-2 text-xs font-semibold text-[#141416] shadow-xs"
+            className="mx-auto max-w-lg rounded-xl bg-white border border-emerald-200 px-4 py-2.5 flex items-center justify-center space-x-2 text-xs font-semibold text-[#141416] shadow-xs"
           >
-            <CheckCircle2 className="h-4 w-4 text-[#7565f5] shrink-0" />
+            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
             <span>
-              {PRICING_TIERS.find((t) => t.id === selectedPlan)?.badge} plan selected (
-              {selectedPlan === 'enterprise'
-                ? 'Custom quote'
-                : annual
-                ? 'Annual billing'
-                : 'Monthly billing'}
-              ).
+              {submittedReceipt.isCustom
+                ? `Custom enquiry sent to Website Admin (${submittedReceipt.refId}).`
+                : `${submittedReceipt.planSummary} details submitted (${submittedReceipt.refId}).`}
             </span>
           </motion.div>
         )}
       </div>
+
+      <PricingEnquiryModal
+        tier={modalTier}
+        annual={annual}
+        onClose={() => setModalTier(null)}
+        onSubmitted={(receipt) => {
+          setSelectedPlan(receipt.tierId);
+          setSubmittedReceipt(receipt);
+        }}
+      />
     </section>
   );
 };
