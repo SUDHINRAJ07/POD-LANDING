@@ -352,12 +352,31 @@ const BeforeAfterSheet: React.FC<{
   );
 };
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  heroTrigger?: { toolId: ToolId; seq: number } | null;
+  onOpenAdPrompt?: () => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  heroTrigger,
+  onOpenAdPrompt,
+}) => {
   const prefersReduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [autoCycle, setAutoCycle] = useState(true);
   const [manualReveal, setManualReveal] = useState<number | null>(null);
   const [revealPercent, setRevealPercent] = useState(0);
+
+  useEffect(() => {
+    if (!heroTrigger) return;
+    const idx = SUITE_TOOLS.findIndex((t) => t.id === heroTrigger.toolId);
+    if (idx >= 0) {
+      setAutoCycle(true);
+      setManualReveal(null);
+      setRevealPercent(0);
+      setActiveIndex(idx);
+    }
+  }, [heroTrigger]);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const mx = useMotionValue(0);
@@ -456,7 +475,22 @@ export const HeroSection: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-10 items-center">
           {/* LEFT COPY COLUMN (Desktop Left, Mobile Second below Proof Image) */}
-          <div className="order-2 lg:order-1 lg:col-span-6 space-y-2.5 sm:space-y-5">
+          <div className="order-2 lg:order-1 lg:col-span-6 space-y-2.5 sm:space-y-4">
+            {onOpenAdPrompt && (
+              <button
+                type="button"
+                onClick={onOpenAdPrompt}
+                className="group inline-flex items-center space-x-2 rounded-full bg-white/90 hover:bg-white border border-[#dcd7fe] px-3 py-1 text-[11px] sm:text-xs font-semibold text-[#141416] shadow-xs transition-all cursor-pointer"
+              >
+                <span className="rounded-full bg-[#7565f5] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                  Promo
+                </span>
+                <span className="truncate">
+                  398 Pages Fixed in 2.25m &bull; <span className="text-[#6b5ce7] font-bold group-hover:underline">Pick Your Issue &rarr;</span>
+                </span>
+              </button>
+            )}
+
             <motion.p
               key={`eyebrow-${activeTool.id}`}
               initial={{ opacity: 0.45, y: 4 }}
@@ -468,7 +502,7 @@ export const HeroSection: React.FC = () => {
             </motion.p>
 
             <h1 className="text-[28px] sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-[#141416]">
-              <span className="block">Optimize. Print.</span>
+              <span className="block">Fix Rejected Books.</span>
               <motion.span
                 key={`headline-${activeTool.id}`}
                 initial={{ opacity: 0.45, y: 8 }}
@@ -526,13 +560,13 @@ export const HeroSection: React.FC = () => {
               </motion.a>
 
               <motion.a
-                href="#processing"
+                href="#technology"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 transition={SPRING_TACTILE}
                 className="inline-flex items-center justify-center rounded-lg border border-neutral-200 bg-white/75 hover:bg-white hover:border-[#7565f5]/60 backdrop-blur-md px-6 py-3 sm:py-3.5 text-sm font-semibold text-[#1c1c20] transition-colors w-full sm:w-auto shadow-sm"
               >
-                <span>Live Demo</span>
+                <span>How It Runs</span>
               </motion.a>
             </div>
 

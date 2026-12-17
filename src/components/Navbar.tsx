@@ -11,6 +11,7 @@ interface NavbarProps {
 const NAV_LINKS = [
   { label: 'Modules', href: '#tools' },
   { label: 'Output Studio', href: '#studio' },
+  { label: 'Technology', href: '#technology' },
   { label: 'Processing', href: '#processing' },
   { label: 'Book Trims', href: '#trims' },
 ];
@@ -42,12 +43,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center space-x-2" aria-label="Main Navigation">
+        <nav className="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Main Navigation">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold text-neutral-600 hover:text-[#7565f5] hover:bg-white/80 transition-colors"
+              className="px-2.5 lg:px-3.5 py-2 rounded-xl text-xs font-semibold text-neutral-600 hover:text-[#7565f5] hover:bg-white/80 transition-colors whitespace-nowrap"
             >
               {item.label}
             </a>
