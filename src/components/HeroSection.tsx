@@ -352,31 +352,12 @@ const BeforeAfterSheet: React.FC<{
   );
 };
 
-interface HeroSectionProps {
-  heroTrigger?: { toolId: ToolId; seq: number } | null;
-  onOpenAdPrompt?: () => void;
-}
-
-export const HeroSection: React.FC<HeroSectionProps> = ({
-  heroTrigger,
-  onOpenAdPrompt,
-}) => {
+export const HeroSection: React.FC = () => {
   const prefersReduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [autoCycle, setAutoCycle] = useState(true);
   const [manualReveal, setManualReveal] = useState<number | null>(null);
   const [revealPercent, setRevealPercent] = useState(0);
-
-  useEffect(() => {
-    if (!heroTrigger) return;
-    const idx = SUITE_TOOLS.findIndex((t) => t.id === heroTrigger.toolId);
-    if (idx >= 0) {
-      setAutoCycle(true);
-      setManualReveal(null);
-      setRevealPercent(0);
-      setActiveIndex(idx);
-    }
-  }, [heroTrigger]);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const mx = useMotionValue(0);
@@ -388,6 +369,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-7, 7]), {
     stiffness: 180,
     damping: 22,
+  });
+  const chipShiftX = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), {
+    stiffness: 160,
+    damping: 20,
+  });
+  const chipShiftY = useSpring(useTransform(my, [-0.5, 0.5], [-8, 8]), {
+    stiffness: 160,
+    damping: 20,
   });
 
   // Unified Before -> Sweep -> After Hold -> Next Tool Timeline
@@ -475,22 +464,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-10 items-center">
           {/* LEFT COPY COLUMN (Desktop Left, Mobile Second below Proof Image) */}
-          <div className="order-2 lg:order-1 lg:col-span-6 space-y-2.5 sm:space-y-4">
-            {onOpenAdPrompt && (
-              <button
-                type="button"
-                onClick={onOpenAdPrompt}
-                className="group inline-flex items-center space-x-2 rounded-full bg-white/90 hover:bg-white border border-[#dcd7fe] px-3 py-1 text-[11px] sm:text-xs font-semibold text-[#141416] shadow-xs transition-all cursor-pointer"
-              >
-                <span className="rounded-full bg-[#7565f5] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-                  Promo
-                </span>
-                <span className="truncate">
-                  398 Pages Fixed in 2.25m &bull; <span className="text-[#6b5ce7] font-bold group-hover:underline">Pick Your Issue &rarr;</span>
-                </span>
-              </button>
-            )}
-
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: EASE_POD }}
+            className="order-2 lg:order-1 lg:col-span-6 space-y-3 sm:space-y-4"
+          >
             <motion.p
               key={`eyebrow-${activeTool.id}`}
               initial={{ opacity: 0.45, y: 4 }}
@@ -521,9 +500,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               transition={{ duration: 0.32, ease: EASE_POD }}
               className="space-y-1 max-w-xl"
             >
-              <p className="text-sm sm:text-base font-semibold text-[#1c1c20] leading-relaxed">
-                {activeTool.title}
-              </p>
               <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
                 {activeTool.description}
               </p>
@@ -545,6 +521,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </span>
               </p>
             </motion.div>
+
+            {/* Clean Ad Value Callouts */}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-0.5 text-xs sm:text-sm font-semibold text-[#141416]">
+              <span className="inline-flex items-center space-x-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#a855f7]" />
+                <span>600 DPI Print-Sharp</span>
+              </span>
+              <span className="inline-flex items-center space-x-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                <span>100% Offline Studio</span>
+              </span>
+            </div>
 
             {/* Primary & Secondary Action Buttons */}
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-4 pt-1">
@@ -603,7 +591,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 })}
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* RIGHT VISUAL PROOF (Desktop Right, Mobile Top) */}
           <motion.div
@@ -648,7 +636,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <motion.div
                   animate={prefersReduced ? undefined : { y: [0, -7, 0] }}
                   transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+                  className="relative"
                 >
+                  <div
+                    className={`pointer-events-none absolute -inset-2 rounded-[22px] transition-opacity duration-500 blur-md ${
+                      isAfterStage
+                        ? 'opacity-100 bg-gradient-to-tr from-[#6c7df7]/25 via-[#7565f5]/20 to-[#a855f7]/25'
+                        : 'opacity-0'
+                    }`}
+                    aria-hidden="true"
+                  />
                   <BeforeAfterSheet
                     toolId={activeTool.id}
                     outputFile={activeTool.outputFile}
@@ -659,13 +656,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 {/* Orbiting Frosted Chip 1 (Top Right Metric) */}
                 <motion.div
                   key={`chip-${activeTool.id}`}
-                  initial={{ opacity: 0, x: 10, scale: 0.92 }}
-                  animate={prefersReduced ? { opacity: 1 } : { opacity: 1, x: 0, scale: 1, y: [0, -5, 0] }}
-                  transition={{
-                    opacity: { duration: 0.3 },
-                    y: { duration: 3.8, repeat: Infinity, ease: 'easeInOut' },
-                  }}
-                  className="hidden sm:flex absolute -right-12 top-12 z-30 items-center space-x-2 rounded-xl bg-white/90 backdrop-blur-lg border border-neutral-200 px-3 py-1.5 shadow-lg"
+                  style={{ x: chipShiftX, y: chipShiftY }}
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.3, ease: EASE_POD }}
+                  className="hidden sm:flex absolute -right-12 top-12 z-30 items-center space-x-2 rounded-xl bg-white/92 backdrop-blur-lg border border-neutral-200 px-3 py-1.5 shadow-lg"
                 >
                   <span className="w-2 h-2 rounded-full bg-[#7565f5] animate-pulse" />
                   <span className="font-mono-code text-[11px] font-bold text-[#1c1c20]">
@@ -675,13 +670,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
                 {/* Orbiting Frosted Chip 2 (Bottom Left Benchmark) */}
                 <motion.div
-                  animate={prefersReduced ? undefined : { y: [0, 5, 0] }}
-                  transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-                  className="hidden sm:flex absolute -left-11 bottom-12 z-30 items-center space-x-1.5 rounded-xl bg-white/90 backdrop-blur-lg border border-neutral-200 px-3 py-1.5 shadow-lg"
+                  style={{ x: chipShiftX, y: chipShiftY }}
+                  className="hidden sm:flex absolute -left-11 bottom-12 z-30 items-center space-x-1.5 rounded-xl bg-white/92 backdrop-blur-lg border border-neutral-200 px-3 py-1.5 shadow-lg"
                 >
                   <Sparkles className="h-3.5 w-3.5 text-[#7565f5]" />
                   <span className="font-mono-code text-[11px] font-bold text-[#1c1c20]">
-                    398p &bull; 2.25m
+                    Multi-Core Speed
                   </span>
                 </motion.div>
               </motion.div>

@@ -44,18 +44,20 @@ export const FooterAndModalSection: React.FC<FooterAndModalSectionProps> = ({
               <p className="text-sm text-neutral-600 leading-relaxed max-w-sm">
                 100% offline Windows studio for print-ready PDF books.
               </p>
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={onOpenModal}
-                className="inline-flex items-center rounded-xl bg-gradient-to-r from-[#141416] to-[#28282d] hover:from-[#222226] hover:to-[#323238] px-4 py-2 text-xs font-bold text-white shadow-sm transition-colors cursor-pointer"
+                className="btn-shimmer inline-flex items-center rounded-xl bg-gradient-to-r from-[#141416] to-[#28282d] hover:from-[#222226] hover:to-[#323238] px-4 py-2 text-xs font-bold text-white shadow-sm transition-colors cursor-pointer"
               >
-                View All 5 Outputs
-              </button>
+                View All Outputs
+              </motion.button>
             </div>
 
             <div className="lg:col-span-4 space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-[#6b5ce7]">
-                5 Built-In Tools
+                Core Modules
               </h4>
               <ul className="space-y-2 text-sm text-neutral-700">
                 {SUITE_TOOLS.map((t) => (
@@ -73,7 +75,7 @@ export const FooterAndModalSection: React.FC<FooterAndModalSectionProps> = ({
               <h4 className="text-xs font-bold uppercase tracking-wider text-[#6b5ce7]">
                 Workspace Status
               </h4>
-              <div className="rounded-xl bg-white/85 backdrop-blur-md border border-neutral-200 p-4 space-y-2 shadow-sm">
+              <div className="rounded-xl bg-white/85 backdrop-blur-md border border-neutral-200 p-4 space-y-2.5 shadow-sm">
                 <div className="flex items-center justify-between text-xs font-bold text-[#141416]">
                   <div className="flex items-center space-x-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -84,8 +86,14 @@ export const FooterAndModalSection: React.FC<FooterAndModalSectionProps> = ({
                   </span>
                 </div>
                 <p className="font-mono-code text-[11px] text-neutral-500">
-                  Offline Windows Studio • 600 DPI
+                  Offline Windows Studio &bull; 600 DPI
                 </p>
+                <div className="pt-2 border-t border-neutral-100 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-semibold text-neutral-600">
+                  <a href="#technology" className="hover:text-[#6b5ce7] transition-colors">Technology</a>
+                  <a href="#processing" className="hover:text-[#6b5ce7] transition-colors">Processing</a>
+                  <a href="#trims" className="hover:text-[#6b5ce7] transition-colors">Book Trims</a>
+                  <a href="#pricing" className="hover:text-[#6b5ce7] transition-colors">Pricing</a>
+                </div>
               </div>
             </div>
           </div>

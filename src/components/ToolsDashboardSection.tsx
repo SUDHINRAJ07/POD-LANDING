@@ -53,7 +53,7 @@ export const ToolsDashboardSection: React.FC<ToolsDashboardSectionProps> = ({
                     <motion.div
                       whileHover={{ scale: 1.08, rotate: -4 }}
                       transition={SPRING_TACTILE}
-                      className="w-11 h-11 rounded-xl bg-[#f4f3ff] text-[#6b5ce7] flex items-center justify-center"
+                      className="w-11 h-11 rounded-xl bg-[#f4f3ff] text-[#6b5ce7] group-hover:bg-[#7565f5] group-hover:text-white flex items-center justify-center transition-colors duration-300"
                     >
                       {TOOL_ICONS[tool.id]}
                     </motion.div>
@@ -91,12 +91,12 @@ export const ToolsDashboardSection: React.FC<ToolsDashboardSectionProps> = ({
                   <motion.div
                     whileHover={{ scale: 1.08, rotate: -4 }}
                     transition={SPRING_TACTILE}
-                    className="w-11 h-11 rounded-xl bg-[#f4f3ff] text-[#7565f5] flex items-center justify-center"
+                    className="w-11 h-11 rounded-xl bg-[#f4f3ff] text-[#7565f5] group-hover:bg-[#7565f5] group-hover:text-white flex items-center justify-center transition-colors duration-300"
                   >
                     <Zap className="h-5 w-5" />
                   </motion.div>
                   <span className="rounded-lg bg-[#f4f3ff] px-2.5 py-1 font-mono-code text-[11px] font-semibold text-[#6b5ce7]">
-                    398p / 2.25m
+                    7-Core Parallel
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-[#141416]">

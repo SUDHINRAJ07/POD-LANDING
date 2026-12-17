@@ -1,0 +1,251 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Check, CheckCircle2 } from 'lucide-react';
+import { EASE_POD, Reveal, SPRING_TACTILE } from './MotionPrimitives';
+
+interface PricingTier {
+  id: 'trial' | 'pro' | 'enterprise';
+  badge: string;
+  badgeClass: string;
+  monthlyPrice: string;
+  annualPrice: string;
+  isCustom?: boolean;
+  subtitle: string;
+  features: string[];
+  ctaLabel: string;
+  featured?: boolean;
+}
+
+const PRICING_TIERS: PricingTier[] = [
+  {
+    id: 'trial',
+    badge: 'Free Trial',
+    badgeClass: 'bg-[#f1f1f5] text-[#141416]',
+    monthlyPrice: '0',
+    annualPrice: '0',
+    subtitle: 'Try all 5 print tools on sample pages.',
+    features: [
+      'Align, Border & Crop PDF previews',
+      'Standard 300 DPI output mode',
+      'Single-file Windows batch test',
+      '100% offline local processing',
+    ],
+    ctaLabel: 'Select Plan',
+  },
+  {
+    id: 'pro',
+    badge: 'Professional',
+    badgeClass: 'bg-[#7565f5] text-white',
+    monthlyPrice: '20',
+    annualPrice: '15',
+    subtitle: 'Full 600 DPI speed for book creators.',
+    features: [
+      'All 5 modules unlocked (Unlimited)',
+      '7-core parallel batch engine',
+      '600 & 1200 DPI DeviceGray / CMYK',
+      'All 6 standard book trim templates',
+    ],
+    ctaLabel: 'Select Plan',
+    featured: true,
+  },
+  {
+    id: 'enterprise',
+    badge: 'Enterprise',
+    badgeClass: 'bg-[#1c1c20] text-white',
+    monthlyPrice: 'Custom',
+    annualPrice: 'Custom',
+    isCustom: true,
+    subtitle: 'Built for print presses & teams.',
+    features: [
+      'Multi-PC offline Windows installers',
+      'Custom book trims & margin presets',
+      'Dedicated team setup & rollout',
+      'Priority updates & engineering support',
+    ],
+    ctaLabel: 'Contact Us',
+  },
+];
+
+export const PricingSection: React.FC = () => {
+  const [annual, setAnnual] = useState(true);
+  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+
+  return (
+    <section
+      id="pricing"
+      className="py-12 sm:py-16 lg:py-20 bg-[#f4f4f7] border-t border-neutral-200/80"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-8 space-y-7 sm:space-y-9">
+        {/* Header & Monthly / Annual Toggle */}
+        <Reveal className="flex flex-col items-center text-center space-y-4">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#141416] tracking-tight">
+            Flexible pricing for your needs
+          </h2>
+
+          <div
+            role="radiogroup"
+            aria-label="Billing cycle"
+            className="inline-flex items-center rounded-2xl bg-white border border-neutral-200/90 p-1.5 shadow-sm"
+          >
+            {[
+              { label: 'Monthly', isAnnual: false, badge: null },
+              { label: 'Annual', isAnnual: true, badge: 'Save 25%' },
+            ].map((option) => {
+              const selected = annual === option.isAnnual;
+              return (
+                <button
+                  key={option.label}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  onClick={() => setAnnual(option.isAnnual)}
+                  className={`relative inline-flex items-center space-x-2 rounded-xl px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                    selected ? 'text-white' : 'text-neutral-600 hover:text-[#141416]'
+                  }`}
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId="pricingBillingPill"
+                      transition={SPRING_TACTILE}
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#6c7df7] via-[#7565f5] to-[#8b5cf6] shadow-md shadow-[#7565f5]/25"
+                    />
+                  )}
+                  <span className="relative z-10">{option.label}</span>
+                  {option.badge && (
+                    <span
+                      className={`relative z-10 rounded-full px-2 py-0.5 text-[10px] font-extrabold tracking-wide transition-colors ${
+                        selected
+                          ? 'bg-white/20 text-white'
+                          : 'bg-[#f4f3ff] text-[#6b5ce7]'
+                      }`}
+                    >
+                      {option.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </Reveal>
+
+        {/* 3 Symmetric Pricing Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch max-w-5xl mx-auto">
+          {PRICING_TIERS.map((tier, idx) => {
+            const active = selectedPlan === tier.id;
+            const displayedPrice = annual ? tier.annualPrice : tier.monthlyPrice;
+
+            return (
+              <Reveal key={tier.id} delay={idx * 0.06} className="flex">
+                <motion.div
+                  whileHover={{ y: -4 }}
+                  transition={SPRING_TACTILE}
+                  className={`relative overflow-hidden w-full rounded-2xl bg-white p-6 sm:p-7 flex flex-col justify-between transition-all ${
+                    active
+                      ? 'border-2 border-[#7565f5] shadow-[0_20px_50px_-15px_rgba(117,101,245,0.28)]'
+                      : tier.featured
+                      ? 'border border-[#7565f5]/35 shadow-[0_18px_45px_-18px_rgba(117,101,245,0.22)]'
+                      : 'border border-neutral-200/90 shadow-sm'
+                  }`}
+                >
+                  {(tier.featured || active) && (
+                    <span
+                      className="pointer-events-none absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#6c7df7] via-[#7565f5] to-[#a855f7]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <div>
+                    {/* Top Pill Badge */}
+                    <div className="flex justify-center">
+                      <span
+                        className={`inline-block rounded-full px-3.5 py-1 text-xs font-bold tracking-wide ${tier.badgeClass}`}
+                      >
+                        {tier.badge}
+                      </span>
+                    </div>
+
+                    {/* Price Row */}
+                    <div className="mt-5 text-center">
+                      {tier.isCustom ? (
+                        <div className="text-3xl sm:text-4xl font-extrabold text-[#141416] tracking-tight leading-none py-0.5">
+                          Custom
+                        </div>
+                      ) : (
+                        <motion.div
+                          key={`${tier.id}-${annual ? 'yr' : 'mo'}`}
+                          initial={{ opacity: 0.45, y: 4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.22, ease: EASE_POD }}
+                          className="inline-flex items-baseline justify-center gap-1"
+                        >
+                          <span className="text-base font-medium text-neutral-500">$</span>
+                          <span className="text-4xl sm:text-[42px] font-extrabold tabular-nums text-[#141416] tracking-tight leading-none">
+                            {displayedPrice}
+                          </span>
+                          <span className="text-sm font-medium text-neutral-500">/mo.</span>
+                        </motion.div>
+                      )}
+
+                      <p className="mt-3 text-xs sm:text-sm text-neutral-500 leading-relaxed">
+                        {tier.subtitle}
+                      </p>
+                    </div>
+
+                    {/* Divider */}
+                    <div className="my-5 border-t border-neutral-100" />
+
+                    {/* Checkmark Feature List */}
+                    <ul className="space-y-2.5 text-xs sm:text-sm text-neutral-700">
+                      {tier.features.map((feat) => (
+                        <li key={feat} className="flex items-start space-x-2.5">
+                          <Check className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5 stroke-[2.5]" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Action Button */}
+                  <div className="pt-6">
+                    <motion.button
+                      type="button"
+                      whileTap={{ scale: 0.98 }}
+                      onClick={() => setSelectedPlan(tier.id)}
+                      className={`btn-shimmer w-full rounded-lg py-2.5 px-4 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                        active
+                          ? 'bg-[#7565f5] hover:bg-[#6b5ce7] text-white shadow-md shadow-[#7565f5]/25'
+                          : 'bg-[#141416] hover:bg-[#2a2a30] text-white shadow-sm'
+                      }`}
+                    >
+                      {active ? 'Selected' : tier.ctaLabel}
+                    </motion.button>
+                  </div>
+                </motion.div>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        {/* Clean Selection Feedback */}
+        {selectedPlan && (
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, ease: EASE_POD }}
+            className="mx-auto max-w-md rounded-xl bg-white border border-[#dcd7fe] px-4 py-2.5 flex items-center justify-center space-x-2 text-xs font-semibold text-[#141416] shadow-xs"
+          >
+            <CheckCircle2 className="h-4 w-4 text-[#7565f5] shrink-0" />
+            <span>
+              {PRICING_TIERS.find((t) => t.id === selectedPlan)?.badge} plan selected (
+              {selectedPlan === 'enterprise'
+                ? 'Custom quote'
+                : annual
+                ? 'Annual billing'
+                : 'Monthly billing'}
+              ).
+            </span>
+          </motion.div>
+        )}
+      </div>
+    </section>
+  );
+};

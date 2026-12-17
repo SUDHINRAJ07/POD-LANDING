@@ -183,8 +183,8 @@ export const ProcessingAndTrimsSection: React.FC = () => {
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-4 space-y-6">
-              <div className="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-neutral-200/90/90 shadow-sm space-y-4">
-                <h4 className="text-xs font-bold text-neutral-500 dark:text-[#7565f5] uppercase tracking-wider">
+              <div className="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-neutral-200/90 shadow-sm space-y-4">
+                <h4 className="text-xs font-bold text-neutral-500 uppercase tracking-wider">
                   Processing Controls
                 </h4>
                 <div className="space-y-2.5">
@@ -223,9 +223,9 @@ export const ProcessingAndTrimsSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-neutral-200/90/90 shadow-sm space-y-4">
+              <div className="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-neutral-200/90 shadow-sm space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-2 text-xs font-bold text-[#7565f5] dark:text-[#7565f5]">
+                  <div className="flex items-center space-x-2 text-xs font-bold text-[#7565f5]">
                     <Zap className="h-4 w-4" />
                     <span>Processing Status</span>
                   </div>

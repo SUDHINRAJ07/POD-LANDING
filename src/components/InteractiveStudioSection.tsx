@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, CheckCircle2, Pause, Play } from 'lucide-react';
+import { Check, CheckCircle2 } from 'lucide-react';
 import { BOOK_TEMPLATES, SUITE_TOOLS, type ToolId } from '../data/suiteData';
 import { EASE_POD, Reveal, SPRING_TACTILE } from './MotionPrimitives';
 
@@ -557,23 +557,7 @@ export const InteractiveStudioSection: React.FC<InteractiveStudioSectionProps> =
   activeId,
   onSelectTool,
 }) => {
-  const [autoTour, setAutoTour] = useState(false);
   const activeTool = SUITE_TOOLS.find((t) => t.id === activeId) ?? SUITE_TOOLS[0];
-
-  useEffect(() => {
-    if (!autoTour) return;
-    const timer = window.setInterval(() => {
-      const idx = SUITE_TOOLS.findIndex((t) => t.id === activeId);
-      const next = SUITE_TOOLS[(idx + 1) % SUITE_TOOLS.length];
-      onSelectTool(next.id);
-    }, 3600);
-    return () => window.clearInterval(timer);
-  }, [autoTour, activeId, onSelectTool]);
-
-  const handleManualSelect = (id: ToolId) => {
-    setAutoTour(false);
-    onSelectTool(id);
-  };
 
   return (
     <section
@@ -593,9 +577,9 @@ export const InteractiveStudioSection: React.FC<InteractiveStudioSectionProps> =
           </p>
         </Reveal>
 
-        {/* Pill Tabs + Auto-Tour Trigger (Tidy 2x3 Mobile Grid, Centered Row Desktop) */}
+        {/* Pill Tabs (Centered Wrap Mobile & Desktop) */}
         <div
-          className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-2 max-w-md sm:max-w-none mx-auto"
+          className="flex flex-wrap items-center justify-center gap-2 max-w-md sm:max-w-none mx-auto"
           role="tablist"
           aria-label="POD Text Suite Tools"
         >
@@ -607,7 +591,7 @@ export const InteractiveStudioSection: React.FC<InteractiveStudioSectionProps> =
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                onClick={() => handleManualSelect(tool.id)}
+                onClick={() => onSelectTool(tool.id)}
                 className={`relative rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-center transition-colors cursor-pointer ${
                   selected
                     ? 'text-white'
@@ -625,19 +609,6 @@ export const InteractiveStudioSection: React.FC<InteractiveStudioSectionProps> =
               </button>
             );
           })}
-
-          <button
-            type="button"
-            onClick={() => setAutoTour((v) => !v)}
-            className={`inline-flex items-center justify-center space-x-1.5 rounded-xl border px-3 sm:px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
-              autoTour
-                ? 'border-[#7565f5] bg-[#f4f3ff] text-[#6b5ce7]'
-                : 'border-neutral-200/90 bg-[#f4f4f7] text-neutral-600 hover:border-[#8b7df8]'
-            }`}
-          >
-            {autoTour ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-            <span>{autoTour ? 'Pause Tour' : 'Auto Tour'}</span>
-          </button>
         </div>
 
         {/* Main Tool Workbench (Mobile Image-First, Equal-Height Desktop) */}

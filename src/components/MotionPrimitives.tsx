@@ -84,6 +84,10 @@ export const SpotlightCard: React.FC<{
         className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0"
         aria-hidden="true"
       />
+      <div
+        className="pointer-events-none absolute top-0 inset-x-8 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#7565f5]/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"
+        aria-hidden="true"
+      />
       <div className="relative z-10 h-full flex flex-col justify-between">{children}</div>
     </motion.div>
   );

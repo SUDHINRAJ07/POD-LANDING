@@ -74,8 +74,35 @@
   pointer-events: none;
 }
 
-.btn-shimmer:hover::after {
+  .btn-shimmer:hover::after {
   animation: pod-shimmer 0.8s ease forwards;
+}
+
+/* Smooth GPU-accelerated marquee with true pause on hover */
+@keyframes pod-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.pod-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: pod-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.pod-marquee-group:hover .pod-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pod-marquee-track {
+    animation: none;
+  }
 }
 
 /* Smooth Custom Scrollbars matching POD Text Suite */
