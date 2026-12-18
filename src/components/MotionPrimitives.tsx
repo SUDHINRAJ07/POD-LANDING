@@ -5,7 +5,6 @@ import {
   useInView,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   type HTMLMotionProps,
@@ -90,103 +89,6 @@ export const SpotlightCard: React.FC<{
       />
       <div className="relative z-10 h-full flex flex-col justify-between">{children}</div>
     </motion.div>
-  );
-};
-
-/**
- * Lightweight ambient wave-ribbon canvas honoring POD Text Suite's cyber wave canvas.
- */
-export const PrepressWaveCanvas: React.FC = () => {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const prefersReduced = useReducedMotion();
-
-  useEffect(() => {
-    if (prefersReduced) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let rafId = 0;
-    let width = 0;
-    let height = 0;
-    let t = 0;
-
-    const resize = () => {
-      const parent = canvas.parentElement;
-      width = canvas.width = parent ? parent.clientWidth : window.innerWidth;
-      height = canvas.height = parent ? parent.clientHeight : 640;
-    };
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
-    const particles = Array.from({ length: 24 }, (_, i) => ({
-      x: ((i * 97) % 100) / 100,
-      y: ((i * 53) % 100) / 100,
-      r: (i % 3) * 0.6 + 1.1,
-      speed: 0.00035 + (i % 4) * 0.00012,
-    }));
-
-    const drawBundle = (
-      yFrac: number,
-      amp: number,
-      freq: number,
-      phase: number,
-      color: string,
-      lines: number
-    ) => {
-      for (let i = 0; i < lines; i++) {
-        const offset = (i - lines / 2) * 7;
-        ctx.beginPath();
-        for (let x = 0; x <= width; x += 18) {
-          const s1 = Math.sin(x * freq + t + phase);
-          const s2 = Math.sin(x * freq * 0.5 - t * 0.65 + phase * 1.3) * 0.45;
-          const y = height * yFrac + offset + (s1 + s2) * (amp + i * 3);
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = color;
-        ctx.lineWidth = i === Math.floor(lines / 2) ? 1.8 : 1;
-        ctx.stroke();
-      }
-    };
-
-    const tick = () => {
-      t += 0.014;
-      ctx.clearRect(0, 0, width, height);
-
-      drawBundle(0.68, 28, 0.0038, 0, 'rgba(117, 101, 245, 0.14)', 5);
-      drawBundle(0.45, 34, 0.0044, 1.9, 'rgba(167, 139, 250, 0.14)', 4);
-
-      particles.forEach((p, idx) => {
-        p.y -= p.speed;
-        if (p.y < -0.05) p.y = 1.05;
-        const px = p.x * width + Math.sin(t + idx) * 12;
-        const py = p.y * height;
-        ctx.fillStyle = idx % 3 === 0 ? 'rgba(139, 92, 246, 0.25)' : 'rgba(107, 124, 245, 0.26)';
-        ctx.beginPath();
-        ctx.arc(px, py, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
-    };
-  }, [prefersReduced]);
-
-  if (prefersReduced) return null;
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-85"
-      aria-hidden="true"
-    />
   );
 };
 

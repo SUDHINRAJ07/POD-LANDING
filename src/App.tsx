@@ -18,7 +18,7 @@ export const App: React.FC = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#ececef] text-[#141416] transition-colors duration-300">
+      <div className="min-h-screen bg-[#ececef] text-[#141416] overflow-x-clip transition-colors duration-300">
         <ScrollProgressBar />
 
         <Navbar onOpenModal={() => setModalOpen(true)} />

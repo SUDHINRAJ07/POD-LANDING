@@ -66,6 +66,7 @@ const PRICING_TIERS: PricingTier[] = [
 
 export const PricingSection: React.FC = () => {
   const [annual, setAnnual] = useState(true);
+  const [hoveredPlan, setHoveredPlan] = useState<string | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const [modalTier, setModalTier] = useState<PricingTier | null>(null);
   const [submittedReceipt, setSubmittedReceipt] = useState<SubmittedReceipt | null>(null);
@@ -129,24 +130,30 @@ export const PricingSection: React.FC = () => {
         </Reveal>
 
         {/* 3 Symmetric Pricing Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch max-w-5xl mx-auto">
+        <div
+          onMouseLeave={() => setHoveredPlan(null)}
+          className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch max-w-5xl mx-auto"
+        >
           {PRICING_TIERS.map((tier, idx) => {
             const active = selectedPlan === tier.id;
+            const isHovered = hoveredPlan === tier.id;
+            const showTopAccent = isHovered || (!hoveredPlan && active);
             const displayedPrice = annual ? tier.annualPrice : tier.monthlyPrice;
 
             return (
               <Reveal key={tier.id} delay={idx * 0.06} y={14} className="flex h-full">
                 <div
-                  className={`relative overflow-hidden w-full h-full rounded-2xl bg-white p-6 sm:p-7 flex flex-col justify-between transition-[border-color,box-shadow] duration-200 ${
-                    active
-                      ? 'border-2 border-[#7565f5] shadow-[0_20px_50px_-15px_rgba(117,101,245,0.28)]'
-                      : tier.featured
-                      ? 'border border-[#7565f5]/40 shadow-[0_18px_45px_-18px_rgba(117,101,245,0.22)] hover:border-[#7565f5]/70'
-                      : 'border border-neutral-200/90 shadow-sm hover:border-neutral-300 hover:shadow-md'
+                  onMouseEnter={() => setHoveredPlan(tier.id)}
+                  className={`relative overflow-hidden w-full h-full rounded-2xl bg-white p-6 sm:p-7 flex flex-col justify-between transition-[border-color,box-shadow] duration-200 border ${
+                    showTopAccent
+                      ? 'border-[#7565f5] ring-1 ring-[#7565f5]/40 shadow-[0_20px_50px_-15px_rgba(117,101,245,0.28)]'
+                      : 'border-neutral-200/90 shadow-sm'
                   }`}
                 >
-                  {(tier.featured || active) && (
-                    <span
+                  {showTopAccent && (
+                    <motion.span
+                      layoutId="pricingCardTopAccent"
+                      transition={SPRING_TACTILE}
                       className="pointer-events-none absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#6c7df7] via-[#7565f5] to-[#a855f7]"
                       aria-hidden="true"
                     />
@@ -243,9 +250,11 @@ export const PricingSection: React.FC = () => {
           >
             <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
             <span>
-              {submittedReceipt.isCustom
-                ? `Custom enquiry sent to Website Admin (${submittedReceipt.refId}).`
-                : `${submittedReceipt.planSummary} details submitted (${submittedReceipt.refId}).`}
+              {submittedReceipt.isPaid
+                ? `${submittedReceipt.planSummary} payment confirmed (${submittedReceipt.refId}).`
+                : submittedReceipt.isCustom
+                ? 'Message sent! Our team will follow up shortly.'
+                : `${submittedReceipt.planSummary} free trial activated.`}
             </span>
           </motion.div>
         )}

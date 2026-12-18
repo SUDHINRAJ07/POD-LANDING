@@ -415,7 +415,7 @@ const CropDemo: React.FC = () => {
               initial={{ left: '0%', opacity: sweepKey > 0 ? 0.95 : 0 }}
               animate={{ left: '100%', opacity: 0 }}
               transition={{ duration: 0.65, ease: 'easeInOut' }}
-              className="pointer-events-none absolute inset-y-0 w-[2px] bg-[#f4f3ff]0 shadow-[0_0_12px_#7565f5] z-20"
+              className="pointer-events-none absolute inset-y-0 w-[2px] bg-[#7565f5] shadow-[0_0_12px_#7565f5] z-20"
             />
 
             <AnimatePresence>

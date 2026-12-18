@@ -87,7 +87,7 @@ export const SUITE_TOOLS: ToolSpec[] = [
     inputSummary: 'Shifted scanned page numbers',
     outputFile: 'book_aligned.pdf',
     outputSummary: 'Locked across all 6 layout zones',
-    description: 'Lock page numbers cleanly across all 6 layout zones.',
+    description: 'Lock page numbers across all 6 layout zones.',
     highlights: [
       'Top & bottom 6 layout zones',
       'Original book text untouched',
@@ -117,7 +117,7 @@ export const SUITE_TOOLS: ToolSpec[] = [
     inputSummary: 'Low-DPI or mixed color PDFs',
     outputFile: 'book_600DPI.pdf',
     outputSummary: 'Crisp 600 DPI print formats',
-    description: 'Convert PDF pages to sharp 600 DPI Bitmap, Gray, RGB or CMYK.',
+    description: 'Convert pages to sharp 600 DPI print files.',
     highlights: [
       '1-Bit Bitmap, Gray, RGB & CMYK',
       'Uniform target DPI per page',
@@ -132,7 +132,7 @@ export const SUITE_TOOLS: ToolSpec[] = [
     inputSummary: 'Raw scans with dark edges & dust',
     outputFile: 'book_cropped.pdf',
     outputSummary: 'Clean trimmed 600 DPI pages',
-    description: 'Remove dark scanner lines and dust, then crop clean.',
+    description: 'Erase edge lines and dust, then crop clean.',
     highlights: [
       'Erases 4-side binding streaks',
       'Clears stray background dust',
@@ -147,7 +147,7 @@ export const SUITE_TOOLS: ToolSpec[] = [
     inputSummary: 'Non-standard PDF trim sizes',
     outputFile: 'book_148x210.pdf',
     outputSummary: 'Centered on A5 to A4 trims',
-    description: 'Center pages cleanly onto A5 to A4 book trims.',
+    description: 'Center every page onto A5 to A4 book trims.',
     highlights: [
       '6 standard presets from A5 to A4',
       'Zero stretching or text distortion',

@@ -28,12 +28,13 @@ export const FooterAndModalSection: React.FC<FooterAndModalSectionProps> = ({
   return (
     <>
       {/* Warm Linen Parchment Frosted Glass Footer */}
-      <footer className="bg-gradient-to-b from-white/90 via-[#ececef]/90 to-[#e4e3f2]/85 backdrop-blur-xl text-neutral-600 border-t border-neutral-200/90 pt-14 sm:pt-16 pb-20">
+      <footer className="bg-gradient-to-b from-white/95 via-[#ececef] to-[#e4e3f2]/85 text-neutral-600 border-t border-neutral-200/90 pt-12 sm:pt-16 pb-12 sm:pb-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12">
-            <div className="lg:col-span-5 space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 sm:pb-12">
+            {/* Column 1: Brand & Quick Outputs Action */}
+            <div className="sm:col-span-2 lg:col-span-4 space-y-4">
               <div className="flex items-center space-x-3">
-                <PodBrandMark className="h-13 w-13 shrink-0" />
+                <PodBrandMark className="h-12 w-12 shrink-0" />
                 <div>
                   <span className="text-sm font-bold text-[#141416] uppercase tracking-wide">
                     POD TEXT SUITE
@@ -42,7 +43,7 @@ export const FooterAndModalSection: React.FC<FooterAndModalSectionProps> = ({
                 </div>
               </div>
               <p className="text-sm text-neutral-600 leading-relaxed max-w-sm">
-                100% offline Windows studio for print-ready PDF books.
+                Offline Windows studio for print-ready PDF books, millimeter margins, and 600 DPI publishing standards.
               </p>
               <motion.button
                 type="button"
@@ -55,51 +56,84 @@ export const FooterAndModalSection: React.FC<FooterAndModalSectionProps> = ({
               </motion.button>
             </div>
 
-            <div className="lg:col-span-4 space-y-3">
+            {/* Column 2: Core Modules */}
+            <div className="lg:col-span-3 space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-[#6b5ce7]">
                 Core Modules
               </h4>
               <ul className="space-y-2 text-sm text-neutral-700">
                 {SUITE_TOOLS.map((t) => (
-                  <li key={t.id} className="flex items-center justify-between max-w-xs">
+                  <li key={t.id}>
                     <a href="#studio" className="hover:text-[#6b5ce7] transition-colors">
                       {t.title}
                     </a>
-                    <span className="font-mono-code text-xs text-neutral-400">{t.outputFile}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="lg:col-span-3 space-y-3">
+            {/* Column 3: Quick Section Navigation */}
+            <div className="lg:col-span-2 space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-[#6b5ce7]">
-                Workspace Status
+                Sections
               </h4>
-              <div className="rounded-xl bg-white/85 backdrop-blur-md border border-neutral-200 p-4 space-y-2.5 shadow-sm">
-                <div className="flex items-center justify-between text-xs font-bold text-[#141416]">
-                  <div className="flex items-center space-x-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span>POD TEXT TOOL</span>
-                  </div>
-                  <span className="px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px]">
-                    Active
-                  </span>
-                </div>
-                <p className="font-mono-code text-[11px] text-neutral-500">
-                  Offline Windows Studio &bull; 600 DPI
-                </p>
-                <div className="pt-2 border-t border-neutral-100 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-semibold text-neutral-600">
-                  <a href="#technology" className="hover:text-[#6b5ce7] transition-colors">Technology</a>
-                  <a href="#processing" className="hover:text-[#6b5ce7] transition-colors">Processing</a>
-                  <a href="#trims" className="hover:text-[#6b5ce7] transition-colors">Book Trims</a>
-                  <a href="#pricing" className="hover:text-[#6b5ce7] transition-colors">Pricing</a>
-                </div>
-              </div>
+              <ul className="space-y-2 text-sm text-neutral-700">
+                <li>
+                  <a href="#tools" className="hover:text-[#6b5ce7] transition-colors">
+                    Modules
+                  </a>
+                </li>
+                <li>
+                  <a href="#technology" className="hover:text-[#6b5ce7] transition-colors">
+                    Technology
+                  </a>
+                </li>
+                <li>
+                  <a href="#processing" className="hover:text-[#6b5ce7] transition-colors">
+                    Processing
+                  </a>
+                </li>
+                <li>
+                  <a href="#trims" className="hover:text-[#6b5ce7] transition-colors">
+                    Book Trims
+                  </a>
+                </li>
+                <li>
+                  <a href="#pricing" className="hover:text-[#6b5ce7] transition-colors">
+                    Pricing
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 4: Print Standards */}
+            <div className="sm:col-span-2 lg:col-span-3 space-y-3">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#6b5ce7]">
+                Print Standards
+              </h4>
+              <ul className="space-y-2 text-sm text-neutral-600">
+                <li className="flex items-center space-x-2">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#7565f5] shrink-0" />
+                  <span>600 &amp; 1200 DPI Print Resolution</span>
+                </li>
+                <li className="flex items-center space-x-2">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#7565f5] shrink-0" />
+                  <span>6 Standard Trims (A5 to A4)</span>
+                </li>
+                <li className="flex items-center space-x-2">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#7565f5] shrink-0" />
+                  <span>Bitmap, Gray, RGB &amp; CMYK</span>
+                </li>
+                <li className="flex items-center space-x-2">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#7565f5] shrink-0" />
+                  <span>Amazon KDP &amp; IngramSpark Ready</span>
+                </li>
+              </ul>
             </div>
           </div>
 
-          <div className="border-t border-neutral-200 pt-6 pr-14 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
-            <div>&copy; 2026 POD Suite Technologies — POD Text Suite v1.0.2</div>
+          <div className="border-t border-neutral-200 pt-6 sm:pr-14 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-neutral-500">
+            <div>&copy; 2026 POD Suite Technologies &mdash; POD Text Suite v1.0.2</div>
             <div>Ready for Amazon KDP, IngramSpark &amp; Print Presses</div>
           </div>
         </div>

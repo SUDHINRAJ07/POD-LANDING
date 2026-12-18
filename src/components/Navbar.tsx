@@ -52,21 +52,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
       initial={{ y: -16, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.45, ease: EASE_POD }}
-      className={`sticky top-0 z-40 h-[72px] backdrop-blur-xl border-b transition-all duration-300 ${
+      className={`sticky top-0 z-40 h-[64px] sm:h-[72px] backdrop-blur-xl border-b transition-all duration-300 ${
         scrolled
-          ? 'bg-white/88 border-neutral-200/90 shadow-md shadow-black/5'
-          : 'bg-[#ececef]/80 border-neutral-200/70 shadow-xs'
+          ? 'bg-white/90 border-neutral-200/90 shadow-md shadow-black/5'
+          : 'bg-[#ececef]/85 border-neutral-200/70 shadow-xs'
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8 h-full flex items-center justify-between">
         {/* POD Text Suite Brand Lockup */}
         <a href="#top" className="group flex items-center space-x-2.5 sm:space-x-3">
-          <PodBrandMark className="h-12 w-12 sm:h-14 sm:w-14 shrink-0 transition-transform duration-300 group-hover:scale-105" />
+          <PodBrandMark className="h-10 w-10 sm:h-14 sm:w-14 shrink-0 transition-transform duration-300 group-hover:scale-105" />
           <div>
-            <span className="block text-sm sm:text-base font-bold text-[#141416] tracking-wide uppercase">
+            <span className="block text-[13px] sm:text-base font-bold text-[#141416] tracking-wide uppercase">
               POD TEXT SUITE
             </span>
-            <p className="text-[10px] sm:text-[11px] text-neutral-500 font-medium">
+            <p className="text-[10px] sm:text-[11px] text-neutral-500 font-medium leading-tight">
               Print Optimization Studio v1.0.2
             </p>
           </div>
@@ -133,7 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: EASE_POD }}
-            className="lg:hidden bg-white/95 backdrop-blur-xl border-b border-neutral-200 px-5 py-4 space-y-1.5 shadow-xl"
+            className="lg:hidden max-h-[calc(100vh-64px)] overflow-y-auto bg-white/95 backdrop-blur-xl border-b border-neutral-200 px-5 py-4 space-y-1.5 shadow-xl"
           >
             {NAV_LINKS.map((item) => {
               const active = activeHref === item.href;
